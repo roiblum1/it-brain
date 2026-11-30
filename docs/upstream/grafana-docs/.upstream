@@ -1,7 +1,7 @@
 repo: grafana/grafana
 ref: main
-commit: 9aec6bae8b80bd8daa3e2f03a6fe04c60ab2aea9
+commit: c5c2bfa260877fa0489b831ad35da71ceeeeaa61
 latest_tag: v13.3.2
 paths: docs/sources
-files: 783
-synced: 2026-11-26T12:48:17Z
+files: 785
+synced: 2026-11-30T13:56:07Z

@@ -1327,7 +1327,7 @@ deployment.apps/portworx-operator created
 
 ```
 
-## Deploy the StorageCluster  ​
+## Deploy the StorageCluster​
 
 Use the StorageCluster specification you generated in the Generate the Portworx specification section, and deploy the StorageCluster by running the following command.
 

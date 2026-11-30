@@ -4,6 +4,10 @@ Source: https://docs.portworx.com/portworx-enterprise/release-notes (Portworx En
 
 Portworx Enterprise Release Notes | Portworx Enterprise Documentation
 
+warning
+
+Upgrading a Kube Datastore (KDS) cluster with dynamic pools running Portworx Enterprise version 3.6.0 through 3.7.1 to version 3.7.2 or later using Portworx Operator 26.5.0 can disrupt storage availability. Versions earlier than Portworx Enterprise 3.7.2 lack the endpoints required to relocate dynamic pools before an upgrade. As a result, `repl=1` volumes on dynamic pools can become temporarily unavailable. Schedule the upgrade during a maintenance window.
+
 ## 3.7.2.1​
 
 November 17, 2026

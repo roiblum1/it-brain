@@ -1,7 +1,7 @@
 repo: metal3-io/ip-address-manager
 ref: main
-commit: 0f8965b4114fb28ce932fedf1519e09babaa85b4
-latest_tag: v1.14.2
+commit: 2fd918d3005db786579134d5f7b23b32e3571200
+latest_tag: v1.14.3
 paths: docs, README.md
 files: 6
-synced: 2026-10-23T08:30:07Z
+synced: 2026-11-30T13:56:25Z

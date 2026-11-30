@@ -88,21 +88,21 @@ Photon 4.0Up to 5.10.260-4.ph4
 
 RHEL 9.9Up to 5.14.0-741.22.1.el9_9
 
-RHEL 9.8Up to 5.14.0-687.67.1.el9_8
+RHEL 9.8Up to 5.14.0-687.69.1.el9_8
 
 RHEL 9.7Up to 5.14.0-611.55.1.el9_7
 
-RHEL 9.6Up to 5.14.0-570.158.1.el9_6
+RHEL 9.6Up to 5.14.0-570.159.1.el9_6
 
 RHEL 9.5Up to 5.14.0-503.40.1.el9_5
 
-RHEL 9.4Up to 5.14.0-427.163.1.el9_4
+RHEL 9.4Up to 5.14.0-427.164.1.el9_4
 
 RHEL 9.3Up to 5.14.0-362.24.1.el9_3
 
 RHEL 9.2Up to 5.14.0-284.202.1.el9_2
 
-RHEL 8.10Up to 4.18.0-553.187.1.el8_10
+RHEL 8.10Up to 4.18.0-553.190.1.el8_10
 
 RHEL 8.9Up to 4.18.0-513.24.1.el8_9
 
@@ -136,7 +136,7 @@ SUSE Linux Micro 6.1Up to 6.4.0-52.1
 
 SUSE Linux Micro 6.0Up to 6.4.0-159998.54.1
 
-Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-43-generic
+Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-44-generic
 
 Ubuntu 22.04Up to 5.15.0-204-generic, Up to 6.8.0-149-generic
 
@@ -164,11 +164,11 @@ RHEL 10.2Up to 6.12.0-211.74.1.el10_2
 
 RHEL 10.1Up to 6.12.0-124.56.1.el10_1
 
-RHEL 10.0Up to 6.12.0-55.117.1.el10_0
+RHEL 10.0Up to 6.12.0-55.119.1.el10_0
 
 RHEL 9.9Up to 5.14.0-741.22.1.el9_9
 
-RHEL 9.8Up to 5.14.0-687.67.1.el9_8
+RHEL 9.8Up to 5.14.0-687.69.1.el9_8
 
 RHEL 10.0Up to 6.12.0-55.109.1.el10_0
 
@@ -176,17 +176,17 @@ RHEL 9.8Up to 5.14.0-687.59.1.el9_8
 
 RHEL 9.7Up to 5.14.0-611.55.1.el9_7
 
-RHEL 9.6Up to 5.14.0-570.158.1.el9_6
+RHEL 9.6Up to 5.14.0-570.159.1.el9_6
 
 RHEL 9.5Up to 5.14.0-503.40.1.el9_5
 
-RHEL 9.4Up to 5.14.0-427.163.1.el9_4
+RHEL 9.4Up to 5.14.0-427.164.1.el9_4
 
 RHEL 9.3Up to 5.14.0-362.24.1.el9_3
 
 RHEL 9.2Up to 5.14.0-284.202.1.el9_2
 
-RHEL 8.10Up to 4.18.0-553.187.1.el8_10
+RHEL 8.10Up to 4.18.0-553.190.1.el8_10
 
 Rocky 9.5Up to 5.14.0-503.14.1.el9_5
 
@@ -212,7 +212,7 @@ SUSE Linux Micro 6.1Up to 6.4.0-52.1
 
 SUSE Linux Micro 6.0Up to 6.4.0-159998.54.1
 
-Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-43-generic
+Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-44-generic
 
 Ubuntu 22.04Up to 5.15.0-204-generic, Up to 6.8.0-149-generic
 
@@ -1056,21 +1056,21 @@ Photon 4.0Up to 5.10.255-1.ph4
 
 RHEL 9.9Up to 5.14.0-741.22.1.el9_9
 
-RHEL 9.8Up to 5.14.0-687.66.1.el9_8
+RHEL 9.8Up to 5.14.0-687.69.1.el9_8
 
 RHEL 9.7Up to 5.14.0-611.55.1.el9_7
 
-RHEL 9.6Up to 5.14.0-570.158.1.el9_6
+RHEL 9.6Up to 5.14.0-570.159.1.el9_6
 
 RHEL 9.5Up to 5.14.0-503.40.1.el9_5
 
-RHEL 9.4Up to 5.14.0-427.163.1.el9_4
+RHEL 9.4Up to 5.14.0-427.164.1.el9_4
 
 RHEL 9.3Up to 5.14.0-362.24.1.el9_3
 
 RHEL 9.2Up to 5.14.0-284.202.1.el9_2
 
-RHEL 8.10Up to 4.18.0-553.187.1.el8_10
+RHEL 8.10Up to 4.18.0-553.190.1.el8_10
 
 RHEL 8.9Up to 4.18.0-513.24.1.el8_9
 
@@ -1100,7 +1100,7 @@ SUSE Linux Micro 6.1Up to 6.4.0-48.1
 
 SUSE Linux Micro 6.0Up to 6.4.0-48.1
 
-Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.11.0-29-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-43-generic
+Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.11.0-29-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-44-generic
 
 Ubuntu 22.04Up to 5.15.0-204-generic, Up to 6.8.0-149-generic
 
@@ -1134,25 +1134,25 @@ RHEL 10.2Up to 6.12.0-211.74.1.el10_2
 
 RHEL 10.1Up to 6.12.0-124.56.1.el10_1
 
-RHEL 10.0Up to 6.12.0-55.117.1.el10_0
+RHEL 10.0Up to 6.12.0-55.121.1.el10_0
 
 RHEL 9.9Up to 5.14.0-741.22.1.el9_9
 
-RHEL 9.8Up to 5.14.0-687.66.1.el9_8
+RHEL 9.8Up to 5.14.0-687.69.1.el9_8
 
 RHEL 9.7Up to 5.14.0-611.55.1.el9_7
 
-RHEL 9.6Up to 5.14.0-570.158.1.el9_6
+RHEL 9.6Up to 5.14.0-570.159.1.el9_6
 
 RHEL 9.5Up to 5.14.0-503.40.1.el9_5
 
-RHEL 9.4Up to 5.14.0-427.163.1.el9_4
+RHEL 9.4Up to 5.14.0-427.164.1.el9_4
 
 RHEL 9.3Up to 5.14.0-362.24.1.el9_3
 
 RHEL 9.2Up to 5.14.0-284.202.1.el9_2
 
-RHEL 8.10Up to 4.18.0-553.187.1.el8_10
+RHEL 8.10Up to 4.18.0-553.190.1.el8_10
 
 Rocky 9.5Up to 5.14.0-503.14.1.el9_5
 
@@ -1172,7 +1172,7 @@ SUSE Linux Micro 6.1Up to 6.4.0-48.1
 
 SUSE Linux Micro 6.0Up to 6.4.0-48.1
 
-Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.11.0-29-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-43-generic
+Ubuntu 24.04Up to 6.8.0-151-generic, Up to 6.11.0-29-generic, Up to 6.14.0-37-generic, Up to 6.17.0-42-generic, Up to 7.0.0-44-generic
 
 Ubuntu 22.04Up to 5.15.0-204-generic, Up to 6.8.0-149-generic, Up to 6.8.0-124-generic
 

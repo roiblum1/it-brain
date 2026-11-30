@@ -19,13 +19,17 @@ Kube Datastore with static and dynamic pools
 
 With KDS, you can:
 
-- View storage capacity at the FlashArray level.
+- View the capacity of the Portworx storage pools on each FlashArray.
 
 - Place volumes on storage pools backed by a specific FlashArray.
 
 - Manage storage pools across multiple Kubernetes nodes.
 
 - Use dynamic pools to provide availability for `repl=1` volumes during node failures or maintenance.
+
+note
+
+KDS capacity is the sum of the Portworx storage pools on the FlashArray. It doesn't include other space used on the array, such as space used by other hosts, snapshots, or non-Portworx volumes. To monitor total FlashArray space, use Purity or Pure1.
 
 Portworx applies the following labels to storage pools associated with a KDS:
 
@@ -99,6 +103,10 @@ Red Hat OpenShift Container Platform (OCP)4.17.58
 4.19.42, 4.19.49, 4.19.50, 4.19.51
 4.20.17, 4.20.20, 4.20.27, 4.20.41
 4.21.3, 4.21.7
+
+warning
+
+OpenShift Container Platform (OCP) 4.20 versions earlier than 4.20.27 contain a kernel-level discard race condition that affects Portworx block volumes. To avoid this issue, you must set `nodiscard: true` in the Portworx `StorageClass`. Portworx by Everpure recommends using OCP 4.20.27 or later. For more information, see the prerequisites in Manage KubeVirt VMs with RWX block volumes on OpenShift.
 
 ## Getting Started with Kube Datastore​
 

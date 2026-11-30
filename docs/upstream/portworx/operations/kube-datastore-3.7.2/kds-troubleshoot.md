@@ -120,11 +120,11 @@ A plan that remains in `init` might be waiting for the failover sequencer while 
 
 A CLI-initiated node-level migration can report `FAILOVER_SUCCEEDED` even when some pools remain on the source node.
 
-Portworx limits the number of concurrent pool failovers across the cluster. If other migrations are using the available failover slots, Portworx moves only as many pools as the remaining slots allow and defers the rest. When this happens, Portworx raises the `PoolFailoverPoolsDeferred` alert.
+Portworx limits the number of concurrent pool failovers across the cluster. By default, up to 16 pools across five nodes can fail over at the same time. If other active migrations have used some of the available failover slots, Portworx moves only as many pools as the remaining slots allow and defers the rest. When this happens, Portworx raises the `PoolFailoverPoolsDeferred` alert.
 
-This behavior applies only to CLI-initiated node-level migrations. During Portworx upgrades and planned node reboots, Portworx migrates all eligible pools on the node.
+This limit applies to all node-level pool migrations, including CLI-initiated migrations, migrations triggered by node failures, and migrations performed before upgrades. For example, if two nodes hosting many pools fail simultaneously, some pools might be deferred.
 
-Portworx does not automatically retry deferred pools when failover slots become available.
+Portworx does not automatically retry deferred pools when failover slots become available. The deferred pools remain unmoved until another migration is initiated.
 
 To resolve the issue:
 
@@ -241,9 +241,21 @@ Check whether any of the following conditions apply:
 
 - A failover intent is active.
 
-- A not is not up.
+- Any node is cordoned.
+
+- Any node is in pool maintenance mode.
+
+- Any node is `NotReady`.
+
+- Any node is under memory, disk, or PID pressure.
+
+- Any node is down but not decommissioned.
+
+- Nodes are running different Portworx versions.
 
 - Rebalance is paused by a cluster option.
+
+A single node that meets one of these conditions pauses rebalance for the whole cluster, and Portworx does not raise an alert.
 
 Also verify that non-decommissioned nodes are available as rebalance destinations.
 

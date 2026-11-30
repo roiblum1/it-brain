@@ -62,7 +62,7 @@ Pools per node = min(12, 16 × (N - f) / N)
 
 Where:
 
-- `N` is the total number of nodes in the cluster.
+- `N` is the total number of nodes in the cluster. Portworx moves pools only to nodes in the same zone as the failed node, so for failover planning, use the number of nodes in the failed node's zone. In a cluster without zones, use the total number of nodes.
 
 - `f` is the number of simultaneous node failures the cluster must tolerate.
 

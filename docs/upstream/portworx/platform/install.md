@@ -43,6 +43,7 @@ Oracle Cloud InfrastructurePortworx Enterprise on Oracle Cloud Infrastructure
 IBM CloudPortworx Enterprise on IBM Cloud Kubernetes Service (IKS)
 
 SUSE VirtualizationPortworx Enterprise on SUSE Virtualization
+ Portworx Enterprise on SUSE Virtualization Two-Node with Arbiter
 
 SUSE RancherPortworx Enterprise on SUSE Rancher
 

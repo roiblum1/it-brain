@@ -58,7 +58,7 @@ ParameterDescriptionDefault value
 
 `max-concurrent-failovers-per-target-node`Sets the maximum number of pools that can fail over to the same destination node simultaneously.`1`
 
-`failover-cleanup-retention-hours`Sets how long Portworx retains failover-related metadata. The maximum is 12 hours. Longer retention periods can cause `pxctl service pool migrate list` to exceed the response size limit on clusters with frequent pool failovers.`6h`
+`failover-cleanup-retention-hours`Sets how long Portworx retains failover-related metadata. The maximum is 15 hours. Longer retention periods can cause `pxctl service pool migrate list` to exceed the response size limit on clusters with frequent pool failovers.`6h`
 
 For more information about pool failover behavior, see Pool failover.
 
@@ -108,7 +108,9 @@ When configuring `limit_pools_count`, consider how many pools a node normally ho
 
 For example, if a node normally hosts four pools and `limit_pools_count` is set to `8`, the node can accept up to four additional pools, provided it meets the other failover requirements.
 
-Portworx recommends reserving four additional pool slots on each node. Set `limit_pools_count` to the number of pools on the node plus four, up to the maximum of 16. The default value is `12`.
+Portworx recommends reserving four additional pool slots on each node. Set `limit_pools_count` to the number of pools on the node plus four, up to the maximum of 16. The default value is `8`.
+
+A node that already hosts 8 pools has no free pool slot at the default value. If a node fails, Portworx cannot move its pools to that node, and pool failover fails until you raise `limit_pools_count`.
 
 Do not fill every node to its configured pool limit. Pool failover requires eligible destination nodes with available pool slots.
 
