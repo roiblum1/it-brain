@@ -1,7 +1,7 @@
 repo: kubevirt/user-guide
 ref: main
-commit: 18c497bbb00a74f422df907fcd1f4dea0742e1e7
+commit: 09171a1c44cf5252ed03c3037faa6b5a2d1a5c32
 latest_tag: 
 paths: docs
 files: 100
-synced: 2026-11-25T13:09:48Z
+synced: 2026-12-01T21:27:58Z
