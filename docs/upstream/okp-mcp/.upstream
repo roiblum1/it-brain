@@ -1,7 +1,7 @@
 repo: rhel-lightspeed/okp-mcp
 ref: main
-commit: 45052451526818a8624905a856d2de99cd24ab24
+commit: 29ec004b269e455962e0e0b8e372b53eb3ca6fa2
 latest_tag: 
 paths: README.md, docs, quadlet/README.md
 files: 6
-synced: 2026-10-03T09:51:23Z
+synced: 2026-12-03T02:35:56Z

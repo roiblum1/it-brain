@@ -1,7 +1,7 @@
 repo: metal3-io/ironic-standalone-operator
 ref: main
-commit: e627d6b983d43764711b1f9587c8acb11252935f
+commit: 795348510d8c2c5142d4468fe17fcb4fdd1d1688
 latest_tag: v0.12.0
 paths: docs, README.md
 files: 5
-synced: 2026-10-28T09:36:55Z
+synced: 2026-12-03T02:36:15Z

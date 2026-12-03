@@ -1,7 +1,7 @@
 repo: sgl-project/sglang
 ref: main
-commit: b0d8a0361b76ffb9f3c79f817d2ce50913f345f3
+commit: 17d4b0a1251b1bdfcaa2253ff8556659b6a0d9fe
 latest_tag: v1.0.0
 paths: docs/docs, docs/cookbook
-files: 402
-synced: 2026-12-01T21:27:49Z
+files: 404
+synced: 2026-12-03T02:36:36Z

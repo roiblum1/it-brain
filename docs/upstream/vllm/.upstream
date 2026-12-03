@@ -1,7 +1,7 @@
 repo: vllm-project/vllm
 ref: main
-commit: 683e390ccc35d53b5b6f96f8ed7fd6bb394e4fe4
+commit: 9bb6428ab1f42b336a0ee0f2aaf6e34b66468e8b
 latest_tag: v0.34.0
 paths: docs, examples, README.md
 files: 275
-synced: 2026-12-01T21:27:30Z
+synced: 2026-12-03T02:36:01Z

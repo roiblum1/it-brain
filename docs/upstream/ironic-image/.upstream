@@ -1,7 +1,7 @@
 repo: metal3-io/ironic-image
 ref: main
-commit: 5786694219ac846594af038fa17ff71d891b5f22
-latest_tag: v38.0.0
+commit: a3646da5300acad16da0d47c1a0fa2135027cff9
+latest_tag: v39.0.0
 paths: docs, README.md
 files: 3
-synced: 2026-10-03T09:37:26Z
+synced: 2026-12-03T02:36:16Z

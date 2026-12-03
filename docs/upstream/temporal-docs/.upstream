@@ -1,7 +1,7 @@
 repo: temporalio/documentation
 ref: main
-commit: cea205f98d7e0b6f79782ce31a8f11b03d2d3109
+commit: e1a295f57ae94a41d84963e0f2bacfaf8cdfcae4
 latest_tag: 
 paths: docs/encyclopedia, docs/develop/python, docs/production-deployment/self-hosted-guide, docs/troubleshooting, docs/references, docs/cli, docs/best-practices
-files: 265
-synced: 2026-12-01T21:28:05Z
+files: 266
+synced: 2026-12-03T02:37:02Z
