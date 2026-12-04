@@ -1,7 +1,7 @@
 repo: NVIDIA/TensorRT-LLM
 ref: main
-commit: 7df7478463f4cfb164c4da3d7f3d224bb1ef8191
+commit: 55e235f0637b7e1c9102092610c51b7b7978e39c
 latest_tag: v1.3.0
 paths: docs/source
-files: 187
-synced: 2026-12-03T02:36:43Z
+files: 188
+synced: 2026-12-04T04:31:24Z

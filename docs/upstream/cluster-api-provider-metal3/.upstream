@@ -1,7 +1,7 @@
 repo: metal3-io/cluster-api-provider-metal3
 ref: main
-commit: 68e705c8edd44b8f665e373975eddaa8496b1993
+commit: 5a64a9c799fcce39c47f00d613d5d4e54d6a9623
 latest_tag: v1.14.3
 paths: docs, README.md
 files: 16
-synced: 2026-12-03T02:36:12Z
+synced: 2026-12-04T04:30:56Z
