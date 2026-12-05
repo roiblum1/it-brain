@@ -1,7 +1,7 @@
 repo: NetAppDocs/trident
 ref: main
-commit: f048ce0dc6c5b07bf3761d7c52bed749c15d950e
+commit: 30731b28a0548275bd6e070dfdaf86aa66ffddc6
 latest_tag: 
 paths: trident-concepts, trident-get-started, trident-install, trident-managing-k8s, trident-protect, trident-reco, trident-reference, trident-use, troubleshooting.adoc, known-issues.adoc, trident-rn.adoc, faq.adoc
 files: 122
-synced: 2026-12-04T04:31:44Z
+synced: 2026-12-05T12:13:31Z

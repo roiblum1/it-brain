@@ -1,7 +1,7 @@
 repo: kubernetes-sigs/kueue
 ref: main
-commit: af40fc60849ca991e8e6b7b1bccb3042f1af5c73
+commit: df2ade06ac781e1c2b3e4c3c43b20b295e29a50a
 latest_tag: v0.21.0
 paths: site/content/en/docs, keps
 files: 302
-synced: 2026-12-04T04:31:06Z
+synced: 2026-12-05T12:12:54Z
