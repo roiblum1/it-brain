@@ -12,10 +12,10 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `cdi-docs` | kubevirt/containerized-data-importer | main | dc2095fb33 | v1.67.0 | 41 | 2026-12-04 |
 | `cluster-api-provider-metal3` | metal3-io/cluster-api-provider-metal3 | main | 5a64a9c799 | v1.14.3 | 16 | 2026-12-04 |
 | `dell-csm-docs` | dell/csm-docs | main | 47c9088682 | v1.16.3 | 462 | 2026-11-02 |
-| `dynamo` | ai-dynamo/dynamo | main | 5cc0b0fc24 | v1.7.1 | 432 | 2026-12-05 |
-| `envoy` | envoyproxy/envoy | main | 816c7385e8 | v1.40.2 | 521 | 2026-12-05 |
+| `dynamo` | ai-dynamo/dynamo | main | 0deddf85ff | v1.7.1 | 432 | 2026-12-06 |
+| `envoy` | envoyproxy/envoy | main | 1864fcea70 | v1.40.2 | 521 | 2026-12-06 |
 | `envoy-ai-gateway` | envoyproxy/ai-gateway | main | 77d46dcd89 | v1.3.0 | 69 | 2026-12-03 |
-| `envoy-gateway` | envoyproxy/gateway | main | 986d7cc51f | v1.10.0 | 141 | 2026-12-05 |
+| `envoy-gateway` | envoyproxy/gateway | main | b583a1cb8e | v1.10.0 | 141 | 2026-12-06 |
 | `etcd-docs` | etcd-io/website | main | f448dd2ca6 | v3.5.0 | 791 | 2026-12-01 |
 | `forklift-docs` | kubev2v/forklift-documentation | main | 3a11e610e5 | v2.11 | 514 | 2026-11-02 |
 | `gateway-api` | kubernetes-sigs/gateway-api | main | 6187726b56 | v1.7.0 | 147 | 2026-12-03 |
@@ -32,12 +32,12 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `kubernetes-mcp-server` | containers/kubernetes-mcp-server | main | 3f974adaf4 | v0.1.3 | 27 | 2026-12-03 |
 | `kubevirt-docs` | kubevirt/kubevirt | main | 90e08c6e29 | v1.10.0 | 61 | 2026-11-23 |
 | `kubevirt-user-guide` | kubevirt/user-guide | main | 2aa9ebe49f |  | 100 | 2026-12-03 |
-| `kueue` | kubernetes-sigs/kueue | main | df2ade06ac | v0.21.0 | 302 | 2026-12-05 |
+| `kueue` | kubernetes-sigs/kueue | main | e6bf1d1418 | v0.21.0 | 302 | 2026-12-06 |
 | `linux-kernel-docs` | torvalds/linux | master | 007722b821 | v7.3 | 118 | 2026-12-04 |
 | `llm-d` | llm-d/llm-d | main | d394c72b3e | v1.1.0 | 196 | 2026-12-05 |
 | `lmcache` | LMCache/LMCache | dev | 175bef3d90 | v0.5.9 | 339 | 2026-12-05 |
 | `lws` | kubernetes-sigs/lws | main | 3ac574ac3b | v1.0.0 | 82 | 2026-12-03 |
-| `mcp-grafana` | grafana/mcp-grafana | main | 3e2ba2f9f0 | v2.5.0 | 50 | 2026-12-05 |
+| `mcp-grafana` | grafana/mcp-grafana | main | 834f77563c | v2.5.0 | 50 | 2026-12-06 |
 | `metal3-docs` | metal3-io/metal3-docs | main | fbfd612c07 |  | 147 | 2026-12-04 |
 | `mooncake` | kvcache-ai/Mooncake | main | 2e4f2c8fbf | v0.3.14 | 149 | 2026-12-05 |
 | `multus-cni` | k8snetworkplumbingwg/multus-cni | master | 619afbee22 | v4.3.2 | 7 | 2026-11-28 |
@@ -51,13 +51,13 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `portworx` | https://docs.portworx.com/portworx-enterprise/ | 3.7 |  |  | 520 | 2026-11-30 |
 | `powercli-examples` | vmware/PowerCLI-Example-Scripts | master | 097172029b |  | 91 | 2026-11-02 |
 | `powershell-docs` | MicrosoftDocs/PowerShell-Docs | main | c142a568ee |  | 850 | 2026-12-03 |
-| `prometheus-docs` | prometheus/docs | main | 6d4527289f |  | 70 | 2026-12-05 |
+| `prometheus-docs` | prometheus/docs | main | 1c30906ed0 |  | 70 | 2026-12-06 |
 | `prometheus-operator` | prometheus-operator/prometheus-operator | main | 905940b544 | v0.95.2 | 43 | 2026-12-05 |
 | `pydantic-docs` | pydantic/pydantic | main | d9c7ac50cf | v2.14.4 | 91 | 2026-11-30 |
 | `pydantic-settings-docs` | pydantic/pydantic-settings | main | d12539fcdb | v2.16.4 | 2 | 2026-12-05 |
 | `ray-docs` | ray-project/ray | master | 13b350de87 | 1.13.1 | 96 | 2026-11-22 |
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
-| `sglang` | sgl-project/sglang | main | 2b71d22d6a | v1.0.0 | 413 | 2026-12-05 |
+| `sglang` | sgl-project/sglang | main | 5bd6a3dd0c | v1.0.0 | 415 | 2026-12-06 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
 | `temporal-docs` | temporalio/documentation | main | bad33c007e |  | 266 | 2026-12-05 |
 | `temporal-mcp-docs` | temporalio/temporal-mcp | main | 526ed87af2 | v0.0.8 | 5 | 2026-12-01 |
@@ -65,4 +65,4 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `trident-docs` | NetAppDocs/trident | main | 30731b28a0 |  | 122 | 2026-12-05 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 3609e0f027 | v1.23.2 | 15 | 2026-11-26 |
-| `vllm` | vllm-project/vllm | main | 9bd76c462a | v0.34.0 | 277 | 2026-12-05 |
+| `vllm` | vllm-project/vllm | main | 8a2b2f0de1 | v0.34.0 | 278 | 2026-12-06 |

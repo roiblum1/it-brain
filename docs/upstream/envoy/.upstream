@@ -1,7 +1,7 @@
 repo: envoyproxy/envoy
 ref: main
-commit: 816c7385e85c023465e2717dfa71d51f4aa5cf96
+commit: 1864fcea70f56ef8b69339c1b165784caafa99b4
 latest_tag: v1.40.2
 paths: docs/root
 files: 521
-synced: 2026-12-05T12:12:14Z
+synced: 2026-12-06T12:09:45Z
