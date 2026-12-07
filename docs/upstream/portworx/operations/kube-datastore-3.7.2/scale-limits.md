@@ -1,14 +1,22 @@
-# Scale Limits and Limitations for KDS Dynamic Pools
+# Scale Limits for KDS Dynamic Pools
 
 Source: https://docs.portworx.com/portworx-enterprise/operations/kube-datastore-3.7.2/scale-limits (Portworx Enterprise latest)
 
-Scale Limits and Limitations for KDS Dynamic Pools | Portworx Enterprise Documentation
+Scale Limits for KDS Dynamic Pools | Portworx Enterprise Documentation
 
-This topic explains the scale limits for Kube Datastore (KDS) and dynamic pools, how to reserve capacity for node failures and pool failover, and the limitations of KDS and dynamic pools.
+This topic explains the scale limits for Kube Datastore (KDS) and dynamic pools, and how to reserve capacity for node failures and pool failover. For the limitations of KDS and dynamic pools, see Limitations of KDS and Dynamic Pools.
 
 ## Scale limits​
 
 Portworx Enterprise applies scale limits for dynamic pools at the cluster, node, pool, and volume levels. Consider these limits when planning storage capacity and pool failover.
+
+This topic uses the following terms:
+
+- Default: The value Portworx uses when you do not configure a setting. For example, the default value of `limit_pools_count` is `8`.
+
+- Recommended limit: The level to stay at during normal operation so that capacity remains available for pool failover.
+
+- Hard limit: The maximum that Portworx supports. Do not exceed it.
 
 ScopeRecommended limitHard limit
 
@@ -122,42 +130,9 @@ Successful failover also requires eligible destination nodes with enough availab
 
 Exceeding the validated limits can increase pool failover time and affect workload I/O. On Windows VMs, storage delays can also cause storage-related operating system events.
 
-## Limitations​
-
-### KDS Limitations​
-
-Consider the following limitations before using Kube Datastore:
-
--
-A KDS must have enough storage pools on different nodes to support the replication factor of a volume. If the KDS does not have enough pools to place all replicas, volume provisioning fails.
-
--
-The `pxctl kds list` command reports only the current KDS capacity. To monitor historical KDS capacity and performance trends, use the Kube Datastore metrics.
-
-### Dynamic Pool Limitations​
-
-Consider the following limitations before enabling dynamic pools:
-
-- Dynamic pools do not support SharedV4 volumes.
-
-- Dynamic pools do not support Auto Journal Device.
-
-- Dynamic pools do not support smart and parallel upgrades.
-
-- Dynamic pools require one FlashArray Cloud Drive (FACD) per pool. Clusters containing multi-drive pools cannot be upgraded to a configuration with dynamic pools enabled.
-
-- Portworx Enterprise supports pool failover on a maximum of five nodes and 16 pools at the same time.
-
-- Upgrading multiple nodes simultaneously when dynamic pools are enabled can disrupt pool relocation and cause application downtime. To reduce this risk, upgrade only one node at a time.
-
-- Pool failover or dynamic pool rebalance during Rapid VM Migration with `XCOPY` can cause the data copy to fail. Pause both pool failover and dynamic pool rebalance before starting the migration, and resume them after the migration completes. For more information, see Step 6: Pause pool failover and rebalance.
-
-- In clusters with multiple FlashArrays, `XCOPY` fails if the source and destination volumes reside on different FlashArrays. Set `kube_datastore_affinity` in the destination `StorageClass` (`PXD_STORAGE_CLASS`) to ensure that volumes are provisioned on the correct KDS. For VMs with disks on different datastores, create a separate storage secret and `StorageClass` for each datastore. For more information, see Rapid Migration of VMs from VMware to OpenShift Virtualization using XCOPY.
-
-- Portworx does not support pool migration while a CloudSnap backup or restore is running on a volume in that pool. If the pool moves, the backup or restore can fail. Portworx deletes a partially restored volume if the restore fails, but the cloud snapshot remains unaffected.
-Wait for running CloudSnap operations to complete before planned pool migrations, node reboots, or upgrades. After a pool moves, check the operation status by running `pxctl cloudsnap status` and retry any failed operations. A failed restore must start again with a new destination volume.
-
 ## Related topics​
+
+- Limitations of KDS and Dynamic Pools
 
 - Manage Dynamic Pool Failover
 

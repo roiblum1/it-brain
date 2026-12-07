@@ -91,7 +91,7 @@ Enter a FlashArray pod name in the Pure FA Pod Name field.
 - Enter Size of the pool drive(s) in GB.
 
 - Add Drive Tags to add custom disk tags in key:value format to organize and identify drives.
- This is useful for policies and workload mapping. For more information, refer Custom Disk Tags
+ This is useful for policies and workload mapping. For more information, refer to Custom Disk Tags
 
 - Select Default IO Profile for Portworx volumes.
 
@@ -257,7 +257,7 @@ Portworx Enterprise creates a Kube Datastore for each FlashArray when the first 
 
 If you're deploying Portworx with Pure FlashArray and the Secure Multi-Tenancy (SMT) feature, you can assign either the same pod that is used for `deviceSpecs` or assign each system volume to a different FlashArray pod within the same realm, based on your requirements.
 
-To place system volumes, such as journal, key-value database (KVDB), and system metadata, in specific FlashArray pods, customize the `cloudStorage` section in your StorageCluster specification:
+To place system volumes, such as journal, key-value database (KVDB), and system metadata, in specific FlashArray pods, customize the `cloudStorage` section in your StorageCluster specification. To target both a specific FlashArray and a specific pod — for example, when using FlashArray Realms that require a pod — include both `storage_backend` and `pod` in each device spec:
 
 ```
 
@@ -265,13 +265,13 @@ cloudStorage:
 
   deviceSpecs:
 
-    - size=2000,pod=<fa-pod-name>               # volume for storage pool
+    - size=2000,storage_backend=<fa-name>,pod=<fa-pod-name>               # volume for storage pool
 
-  journalDeviceSpec: size=3,pod=<fa-pod-name>   # Journal volume
+  journalDeviceSpec: size=3,storage_backend=<fa-name>,pod=<fa-pod-name>   # Journal volume
 
-  kvdbDeviceSpec: size=32,pod=<fa-pod-name>     # Internal KVDB volume
+  kvdbDeviceSpec: size=32,storage_backend=<fa-name>,pod=<fa-pod-name>     # Internal KVDB volume
 
-  systemMetadataDeviceSpec: size=32,pod=<fa-pod-name> # System metadata volume
+  systemMetadataDeviceSpec: size=32,storage_backend=<fa-name>,pod=<fa-pod-name> # System metadata volume
 
 ```
 

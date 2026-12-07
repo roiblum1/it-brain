@@ -34,7 +34,9 @@ spec:
 
 important
 
-Enabling telemetry restarts the Portworx pods running on your Kubernetes cluster. Enabling or disabling telemetry on an existing cluster triggers a rolling restart of the Portworx cluster for the change to take effect. It is recommended to perform this update during a planned maintenance window to avoid any service disruption.
+Enabling or disabling telemetry on an existing cluster triggers a rolling restart of the Portworx pods for the change to take effect. Portworx by Everpure recommends that you schedule this change during a maintenance window to reduce the risk of service disruption.
+
+If call home is enabled but telemetry is disabled, the Portworx Operator automatically enables telemetry and restarts the Portworx pods. To avoid this automatic change and the associated restart, explicitly set `spec.monitoring.telemetry.enabled` to `true` in the `StorageCluster` specification.
 
 After you enable Pure1 integration:
 

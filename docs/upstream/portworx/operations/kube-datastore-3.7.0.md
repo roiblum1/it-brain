@@ -85,9 +85,9 @@ Dynamic pools provide the following benefits:
 
 ## Storage configuration for dynamic and static Pools​
 
-In environments that use both dynamic and static pools, clusters may contain a mix of `repl=1` and `repl=2` (or higher) volumes. Mixed pool configurations are supported but require explicit planning to ensure correct workload placement and failover behavior.
+Dynamic pool failover requires volumes with a replication factor of 1 (`repl=1`). However, Portworx allows volumes with higher replication factors (`repl=2` or `repl=3`) to be provisioned even when dynamic pools are enabled, without reporting an error. These volumes rely on Portworx replication for high availability.
 
-Dynamic pools support only `repl=1` volumes and enable pool-level failover. Volumes with higher replication factors (`repl=2` or `repl=3`) use replication-based high availability and do not participate in dynamic pool failover.
+Clusters with a mix of static and dynamic pools are supported, but require careful planning to ensure proper workload placement and expected failover behavior.
 
 When you configure storage, follow these guidelines:
 

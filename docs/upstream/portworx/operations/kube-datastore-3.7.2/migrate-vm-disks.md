@@ -86,8 +86,6 @@ The `kube_datastore` label identifies the Kube Datastore associated with each po
 
 To migrate the VM disks, use the OpenShift Virtualization storage migration workflow. Follow the procedure in Migrating VM disks to a different storage class in the Red Hat OpenShift Container Platform documentation.
 
-When the workflow prompts you for the destination storage class, select the KDS-aware `StorageClass` associated with the destination Kube Datastore. For example, to migrate the disks to the `fa-c20-2c` Kube Datastore, select `px-rwx-block-kubevirt-fa-c20-2c`.
-
 note
 
 To migrate the disks of multiple VMs in a single operation, see Migrating VMs in a single cluster to a different storage class in the Red Hat OpenShift Container Platform documentation. On OpenShift Virtualization versions earlier than 4.20.14, migrating multiple VMs requires Migration Toolkit for Containers (MTC).

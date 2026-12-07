@@ -1,7 +1,7 @@
 repo: prometheus/docs
 ref: main
-commit: 1c30906ed07f1beb509122a13d0f7bdcff2dcbf6
+commit: 05422021747fe0809176829dd730cf35f01893fe
 latest_tag: 
 paths: docs
 files: 70
-synced: 2026-12-06T12:09:56Z
+synced: 2026-12-07T13:46:07Z

@@ -53,7 +53,7 @@ For more information, see Secure your etcd communication.
 
 - Select the Built-in option.
 
-- TLS for internal KVDB is enabled, by default. If Cert-Manager is already running in your Kubernetes cluster, deselect the Deploy Cert-Manager for TLS certificates option to avoid installation failures.
+- TLS for internal KVDB is enabled by default. If Cert-Manager is already running in your Kubernetes cluster, deselect the Deploy Cert-Manager for TLS certificates option to avoid installation failures.
 
 - Select Next.
 
@@ -114,7 +114,7 @@ In the Component Settings section:
 - To configure the monitoring stack, select one of the following:
 
 - Portworx Managed - To enable Portworx to install and manage Prometheus and Operator automatically.
- Ensure that no other Prometheus Operator instance already running on the cluster.
+ Ensure that no other Prometheus Operator instance is already running on the cluster.
 
 - User Managed - To configure and manage your own monitoring stack.
 
@@ -162,7 +162,7 @@ env:
 
 note
 
-If you have multiple NICs on your virtual machine, then Everpure Cloud Dedicated does not distinguish the NICs that include iSCSI and the others without iSCSI. This list must be provided, otherwise Portworx may potentially use only one of the provided interfaces.
+If you have multiple NICs on your virtual machine, then Everpure Cloud Dedicated does not distinguish between the NICs that include iSCSI and those without iSCSI. This list must be provided, otherwise Portworx may potentially use only one of the provided interfaces.
 
 - For restricting Portworx services from listening on all network interfaces, set `PX_DISABLE_WILDCARD_LISTENERS` to `"true"`. By default, Portworx services listen on `0.0.0.0` (all interfaces). When this environment variable is set to true, each service listens only on its management IP, data IP or local loopbacks as required. If you do not set `PX_DISABLE_WILDCARD_LISTENERS` to `"true"` during spec generation, you can add it later to the StorageCluster spec as an environment variable.
 
@@ -204,7 +204,7 @@ You can either copy the `kubectl apply` command from the Central UI and apply it
 
 If you're deploying Portworx with Pure FlashArray and the Secure Multi-Tenancy (SMT) feature, you can assign either the same pod that is used for `deviceSpecs` or assign each system volume to a different FlashArray pod within the same realm, based on your requirements.
 
-To place system volumes, such as journal, key-value database (KVDB), and system metadata, in specific FlashArray pods, customize the `cloudStorage` section in your StorageCluster specification:
+To place system volumes, such as journal, key-value database (KVDB), and system metadata, in specific FlashArray pods, customize the `cloudStorage` section in your StorageCluster specification. To target both a specific FlashArray and a specific pod — for example, when using FlashArray Realms that require a pod — include both `storage_backend` and `pod` in each device spec:
 
 ```
 
@@ -212,13 +212,13 @@ cloudStorage:
 
   deviceSpecs:
 
-    - size=2000,pod=<fa-pod-name>               # volume for storage pool
+    - size=2000,storage_backend=<fa-name>,pod=<fa-pod-name>               # volume for storage pool
 
-  journalDeviceSpec: size=3,pod=<fa-pod-name>   # Journal volume
+  journalDeviceSpec: size=3,storage_backend=<fa-name>,pod=<fa-pod-name>   # Journal volume
 
-  kvdbDeviceSpec: size=32,pod=<fa-pod-name>     # Internal KVDB volume
+  kvdbDeviceSpec: size=32,storage_backend=<fa-name>,pod=<fa-pod-name>     # Internal KVDB volume
 
-  systemMetadataDeviceSpec: size=32,pod=<fa-pod-name> # System metadata volume
+  systemMetadataDeviceSpec: size=32,storage_backend=<fa-name>,pod=<fa-pod-name> # System metadata volume
 
 ```
 

@@ -4,6 +4,12 @@ Source: https://docs.portworx.com/portworx-enterprise/ocp-plugin-release-notes (
 
 Portworx OpenShift Dynamic Plugin Release Notes | Portworx Enterprise Documentation
 
+## 2.4.1​
+
+December 2, 2026
+
+This release addresses security vulnerabilities.
+
 ## 2.4.0​
 
 October 29, 2026

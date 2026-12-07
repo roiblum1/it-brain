@@ -459,25 +459,57 @@ To enable pool relocation during upgrades again, set `disablePoolRelocate` to `f
 
 For the complete upgrade procedure, see Configure Dynamic Pools During Installation or Upgrade.
 
-## When pool failover does not occur​
+## Maintain Dynamic Pool Failover Eligibility​
 
-Pool failover can be blocked when:
+Portworx determines failover eligibility at the pool level, not the volume level. A dynamic pool can fail over only if every volume in the pool meets the following requirements:
 
-- A pool expansion is in progress on the source or destination node.
+- Uses replication factor 1 (`repl=1`).
 
-- A volume attachment operation is in progress for a volume in the pool.
+- Is not a SharedV4 or SharedV4 service volume.
 
-- A high-availability (HA) update is in progress for volumes in the pool.
+- Does not use a journal profile.
 
-- Rebalance is moving a pool from the same node.
+Dynamic pools also do not support node-level auto journal devices.
 
-- The Portworx daemon is down on the node.
+important
 
-- The cluster-wide failover concurrency limit has been reached.
+Portworx allows volumes that do not meet these requirements to be provisioned even when dynamic pools are enabled on the cluster, without reporting an error. If a pool contains a volume with `repl=2` or higher, a SharedV4 volume, or a volume with a journal profile, the entire pool becomes static (`DYNAMIC=no`) and cannot fail over.
 
-- All eligible destination nodes have reached the maximum number of pools per node.
+The following operations can also make dynamic pools static:
 
-- The pool contains a PX-Fast volume, but not all nodes in the cluster run PX fuse kernel driver version 3.7.2 or later.
+- A `StorageClass` with `repl=2` and no placement rule can place replicas on multiple dynamic pools, making all affected pools static.
+
+- Increasing a volume's replication factor from `repl=1` to `repl=2` by using `pxctl volume ha-update` makes the pool containing that volume static.
+
+For information on how to check whether a pool is dynamic or static, see Check whether a pool is static or dynamic.
+
+### Restore dynamic pool eligibility​
+
+If a pool becomes static because it contains a volume that does not meet the failover requirements, resolve the issue by using one of the following methods:
+
+- Reduce the volume's replication factor to `1`, if the workload supports it.
+
+- Re-create the volume using a `StorageClass` configured with `repl=1` and without SharedV4 or journaling.
+
+- Move the volume to a designated static pool. For information about separating static and dynamic pools by using a `VolumePlacementStrategy`, see Separate Static and Dynamic Pools by Using VPS.
+
+After resolving the issue, run the following command:
+
+```
+
+pxctl cluster provision-status
+
+```
+
+Verify that the affected pool reports `yes` in the `DYNAMIC` column.
+
+### Prevent pools from becoming static​
+
+To prevent volumes from making dynamic pools static:
+
+- Use `StorageClass` objects configured with `repl=1`, without SharedV4 or journaling, for volumes provisioned on dynamic pools.
+
+- Use a `VolumePlacementStrategy` to place volumes that require `repl=2` or higher, SharedV4, or journal profiles on designated static pools. For more information, see Volume Placement Strategies.
 
 ## Related topics​
 

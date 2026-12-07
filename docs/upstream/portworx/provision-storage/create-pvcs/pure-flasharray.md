@@ -434,6 +434,32 @@ oc delete pvc <pvcName>
 
 ```
 
+Volume deletion behavior
+
+What happens to a FlashArray Direct Access (FADA) volume when you delete its PersistentVolumeClaim (PVC) depends on the `reclaimPolicy` configured in the `StorageClass`:
+
+- `reclaimPolicy: Delete`:
+
+- Without FA/FB driver enabled: Portworx Enterprise destroys and eradicates the volume on FlashArray. The volume and its data cannot be recovered.
+
+- With FA/FB driver enabled: Portworx Enterprise destroys the volume on FlashArray. The volume is eradicated according to the FlashArray eradication settings, unless overridden in the `StorageClass`. For more information, see Enable the FA/FB driver.
+
+- `reclaimPolicy: Retain`: Portworx Enterprise preserves the volume when you delete the PVC. If you later delete the volume, eradication follows the FlashArray eradication settings.
+
+To preserve the volume and its data after deleting a PVC:
+
+-
+For existing PVCs: Change the `persistentVolumeReclaimPolicy` of the bound PersistentVolume (PV) from `Delete` to `Retain`:
+
+```
+
+kubectl patch pv <pv-name> -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'
+
+```
+
+-
+For new PVCs: Create a `StorageClass` with `reclaimPolicy: Retain` and use it when creating the PVC.
+
 ## Related topics​
 
 CSI topology for FlashArray and FlashBlade Direct Access volumes

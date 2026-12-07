@@ -39,14 +39,14 @@ Check the `DYNAMIC` column. If a pool that you expect to be dynamic is not marke
 
 - SharedV4 volumes.
 
-- Volumes with journal profiles.
+- Volumes with journal profiles. To disable journaling on these volumes so that the pool can become dynamic, see A pool is not dynamic because a volume uses journaling.
 
 To resolve the issue, move the volume that prevents failover to a static pool or, where appropriate, reduce its replication factor. Then retry the migration.
 
 -
 Verify that no operation is blocking pool failover.
 
-For the complete list of conditions, see When pool failover does not occur.
+For the complete list of conditions, see Limitations.
 
 -
 Check for alerts related to pool failover:
@@ -58,6 +58,119 @@ pxctl alerts show
 ```
 
 For more information on these alerts, see Alerts.
+
+### A pool is not dynamic because a volume uses journaling​
+
+A pool cannot become dynamic if it contains a volume that uses the `journal` I/O profile. Even one volume with the `journal` I/O profile prevents the entire pool from becoming dynamic.
+
+You can disable journaling on a volume while it is online, without detaching the volume or restarting Portworx.
+
+-
+Identify pools that are not dynamic:
+
+```
+
+pxctl cluster provision-status
+
+```
+
+Check the `DYNAMIC` column. Pools that are not dynamic report `no`.
+
+-
+Inspect the volumes on each affected pool to identify those that use journaling:
+
+```
+
+pxctl volume inspect <volume-name>
+
+```
+
+Check the volume's journal setting and I/O profile. A volume prevents the pool from becoming dynamic if its journal setting is on, or if its I/O profile is `journal` or `auto_journal`. A volume with the `auto` I/O profile also prevents the pool from becoming dynamic if Portworx derives the `journal` profile for it.
+
+-
+Verify that the application does not require journaling before disabling it.
+
+-
+Disable journaling on each affected volume. Run the command that matches the setting you found in the previous step. If both the journal setting and the I/O profile are set, run both commands.
+
+-
+If the journal setting is on, run:
+
+```
+
+pxctl volume update --journal off <volume-name>
+
+```
+
+-
+If the I/O profile is `journal` or `auto_journal`, or if Portworx derives the `journal` profile for a volume with the `auto` I/O profile, run:
+
+```
+
+pxctl volume update --io_profile=none <volume-name>
+
+```
+
+-
+Verify that the pool is dynamic:
+
+```
+
+pxctl cluster provision-status
+
+```
+
+Check the `DYNAMIC` column. If no volumes or other conditions prevent dynamic pool eligibility, the pool reports `yes` immediately. You do not need to restart Portworx or rescan the pool.
+
+-
+Prevent new volumes from using the `journal` I/O profile:
+
+-
+To change the default I/O profile for volumes created without an explicitly configured profile, run:
+
+```
+
+pxctl cluster options update --default-io-profile none
+
+```
+
+-
+Remove `io_profile: "journal"` from any `StorageClass` used to provision volumes on dynamic pools.
+
+### Pool failover is blocked by an HA update​
+
+If a node goes down while a high-availability (HA) update is in progress on a volume, the update can prevent the pool containing that volume from failing over. To resolve the issue, cancel the HA update.
+
+-
+Identify volumes with an ongoing HA update by inspecting the volumes in the affected pool:
+
+```
+
+pxctl volume inspect <volume-name-or-id>
+
+```
+
+-
+Cancel the HA update on each affected volume:
+
+```
+
+pxctl volume ha-update --cancel <volume-name-or-id>
+
+```
+
+-
+Verify that the pool has failed over:
+
+```
+
+pxctl cluster provision-status
+
+```
+
+Check the `NODE` column to confirm that the pool is now on another node.
+
+After the pool fails over, you can run the HA update again.
 
 ## A pool migration does not progress​
 
@@ -145,8 +258,6 @@ Verify that the pools are eligible for migration.
 note
 
 Pools containing volumes with a replication factor greater than 1, SharedV4 volumes, or journal volumes are not eligible for failover.
-
-For more information, see When pool failover does not occur.
 
 -
 Wait for active migrations to complete:
@@ -334,8 +445,6 @@ parameters:
 Set this parameter only on the Portworx (`pxd`) `StorageClass`. Do not set it on the FADA `StorageClass` that you map in the storage map.
 
 If the VM has disks on different datastores, create a separate `StorageClass` for each datastore.
-
-For more information, see Rapid VM Migration limitations.
 
 Intermediate VM instances and temporary conversion pods are removed automatically, whether the migration succeeds or fails.
 

@@ -100,7 +100,7 @@ The following table describes the available options.
 
 OptionDescriptionDefault value
 
-`limit_pools_count`Sets the maximum number of storage pools allowed on a node. The hard limit is 16 pools. Configure this value to leave enough pool slots for failover.`8`
+`limit_pools_count`Sets the maximum number of storage pools allowed on a node. For dynamic pools, the maximum validated value is `16`. Configure this value to reserve enough pool slots for failover. For all dynamic pool limits, see Scale limits.`8`
 
 ### Plan pool capacity for failover​
 

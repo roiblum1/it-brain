@@ -65,6 +65,12 @@ kubectl apply -f yourVolumePlacementStrategy.yaml
 
 ```
 
+important
+
+Portworx Enterprise stores the `VolumePlacementStrategy` rule with each volume when it creates the volume. Changes to the `VolumePlacementStrategy` do not affect existing volumes. Therefore, you cannot change the placement of an existing volume, such as moving it from a dynamic pool to a static pool or vice versa, by modifying the `VolumePlacementStrategy`.
+
+Ensure that you select the appropriate `VolumePlacementStrategy` and `StorageClass` before provisioning a volume.
+
 ## Use the strategy in storage configurations​
 
 After you create your `VolumePlacementStrategy`, you can use it with your `StorageClass` or reference it directly in a PersistentVolumeClaim (PVC).

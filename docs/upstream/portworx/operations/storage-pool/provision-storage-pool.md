@@ -82,7 +82,7 @@ Post-installation pool creation (CLI): When creating pools after installation us
 
 ### limit_pools_count​
 
-This parameter specifies the maximum number of pools per node and is applicable for both PX-StoreV1 and PX-StoreV2. The supported range is 1 to 32 and the default is 8.
+This parameter specifies the maximum number of pools per node and is applicable for both PX-StoreV1 and PX-StoreV2. The supported range is 1 to 32 and the default is 8. Dynamic pools are validated with up to 16 pools per node. For the pool limits that apply to dynamic pools, see Scale limits.
 
 ## How to update Portworx storage pool configurable parameters​
 

@@ -44,7 +44,7 @@ For example, a Red Hat Enterprise Linux (RHEL) kernel version may appear as `5.1
 - Definition: Updates that change only the `.M.P.elA_B` portion of the kernel version.
  For example, `5.14.0-503.40.1.el9_5` to `5.14.0-503.41.1.el9_5`
 
-- Support timeline: Portworx aims to validate and support these within 14 days, assuming no Portworx-level changes are required.
+- Support timeline: Portworx aims to validate and support these within 7 days, assuming no Portworx-level changes are required.
 
 - Availability: Supported kernel versions are available on the Portworx mirrors page.
 

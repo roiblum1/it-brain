@@ -41,17 +41,51 @@ LabelValueDescription
 
 Portworx manages these labels automatically. You cannot manually add, modify, or remove them.
 
+note
+
+-
+A KDS must have enough storage pools on different nodes to support the replication factor of a volume. If the KDS does not have enough pools to place all replicas, volume provisioning fails.
+
+-
+The `pxctl kds list` command reports only the current KDS capacity. To monitor historical KDS capacity and performance trends, use the Kube Datastore metrics.
+
 ## Static and dynamic storage pools in KDS​
 
 Portworx defines static and dynamic pools as follows:
 
-Static pools: Static pools are storage pools that cannot move between nodes during pool failover. These pools contain volumes with `repl=2` or higher. If a node fails, another replica on a healthy node can continue serving replicated volumes. These pools can containSharedV4 volumes, or volumes with journal profiles.
+Static pools: Static pools are storage pools that cannot move between nodes during pool failover. These pools contain volumes with `repl=2` or higher. If a node fails, another replica on a healthy node can continue serving replicated volumes. These pools can contain SharedV4 volumes, or volumes with journal profiles.
 
 Dynamic pools: Dynamic pools are storage pools that can move between nodes during failover. These pools contain volumes with replication factor 1 (`repl=1`). They use FlashArray Cloud Drives (FACD) and rely on FlashArray for storage redundancy. If a node fails, Portworx moves the pool and its volumes to a healthy node. The data remains on FlashArray, so Portworx does not need to copy data or rebuild replicas.
 
 A KDS can contain both, dynamic pools with `repl=1` volumes and static pools with `repl=2` volumes. If a node fails, only the dynamic pools move.
 
+important
+
+Portworx allows volumes with `repl=2` or higher, SharedV4 volumes, and volumes with journal profiles to be provisioned even when dynamic pools are enabled on the cluster. However, if a pool contains any of these volumes, the entire pool becomes static and cannot fail over.
+
+For more information, see Maintain Dynamic Pool Failover Eligibility.
+
 For more information about failover behavior, destination-node selection, and conditions that prevent failover, see How dynamic pool failover works.
+
+### Check whether a pool is static or dynamic​
+
+To find out whether a pool is currently dynamic or static, view the `DYNAMIC` column in the cluster provisioning status.
+
+Run the following command:
+
+```
+
+pxctl cluster provision-status
+
+```
+
+Check the `DYNAMIC` column for each pool:
+
+- `yes`: The pool is dynamic and supports pool failover.
+
+- `no`: The pool is static and does not support pool failover.
+
+Check the pool status regularly, especially after creating a `StorageClass`, provisioning volumes, or changing a volume's replication factor.
 
 ### When to use static vs dynamic pools​
 
@@ -116,7 +150,9 @@ Task or informationSee
 
 Learn how dynamic pool failover works, how Portworx selects destination nodes, and how pool placement and rebalance workDynamic Pool Failover
 
-Review scale limits, limitations, and capacity requirements for pool failover.Scale Limits for Kube Datastore
+Review scale limits and capacity requirements for pool failoverScale Limits for Kube Datastore
+
+Review the limitations of Kube Datastore and dynamic poolsLimitations of KDS and Dynamic Pools
 
 Enable dynamic pools during a new installation or upgrade, or upgrade a cluster that already uses dynamic poolsSet Up a Portworx Cluster with KDS Dynamic Pools
 

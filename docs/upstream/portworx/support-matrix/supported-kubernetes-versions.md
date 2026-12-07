@@ -125,20 +125,20 @@ Kubernetes version: 1.35.9
 
 SUSE Virtualization (Harvester)
 
-- 1.6.0
-
 - 1.6.1
 
 - 1.7.1
 
-- 1.8.1
+- 1.8.2
+
+- 1.9.0
 
 Red Hat OpenShift
 
 - OpenShift version: 4.18 (verified up to 4.18.56)
  Kubernetes version: 1.31
 
-- OpenShift version: 4.19 (verified up to 4.19.51)
+- OpenShift version: 4.19 (verified up to 4.19.55)
  Kubernetes version: 1.32.13
 
 - OpenShift version: 4.20 (verified up to 4.20.46)

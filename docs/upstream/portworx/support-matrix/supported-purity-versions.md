@@ -6,10 +6,16 @@ Supported FlashArray and FlashBlade Models and Versions | Portworx Enterprise Do
 
 Portworx supports Pure FlashArray//C, FlashArray//X, and FlashBlade models. The supported Purity versions for each model are listed below.
 
-ModelMinimum supported versionMaximum supported version
+ModelMaximum supported version
 
-FlashArray//C, FlashArray//X6.36.12.4
+FlashArray//C, FlashArray//X6.12.4
 
-FlashArray//X using NVMe/RoCE6.36.12.4
+FlashArray//X using NVMe/RoCE6.12.4
 
-FlashBlade4.34.8.8
+FlashBlade4.8.9
+
+For information on the actively supported versions, see the Purity release and end-of-life (EOL) schedule:
+
+- Purity//FA Release and End-of-Life Schedule
+
+- Purity//FB Release and End-of-Life Schedule

@@ -44,7 +44,19 @@ You can control the creation of these StorageClasses using the `spec.csi.kubeVir
 
 important
 
-Starting with Portworx Operator version 26.1.0, the Operator creates an additional StorageClass, `px-rwx-block-kubevirt-repl1`, when dynamic pools are enabled. For new installations running Portworx Enterprise 3.7.2 or later with Operator 26.5.0 or later, and dynamic pools enabled, the Operator makes `px-rwx-block-kubevirt-repl1` the default KubeVirt StorageClass by adding the `storageclass.kubevirt.io/is-default-virt-class: "true"` annotation. This replaces `px-rwx-block-kubevirt` with `px-rwx-block-kubevirt-repl1` as the default KubeVirt StorageClass for these installations. For existing or upgraded clusters, or installations without dynamic pools, the Operator does not add this annotation. In these cases, to make `px-rwx-block-kubevirt-repl1` the default KubeVirt StorageClass, add the annotation manually. For more information, see Dynamic Pool Failover.
+Starting with Portworx Operator version 26.1.0, the Operator creates an additional StorageClass, `px-rwx-block-kubevirt-repl1`, when dynamic pools are enabled. For new installations running Portworx Enterprise 3.7.2 or later with Operator 26.5.0 or later, and dynamic pools enabled, the Operator configures `px-rwx-block-kubevirt-repl1` as the default KubeVirt StorageClass instead of `px-rwx-block-kubevirt`, by adding the `storageclass.kubevirt.io/is-default-virt-class: "true"` annotation.
+
+If you enable OpenShift Virtualization after installing Portworx, for existing or upgraded clusters, or for installations without dynamic pools, the Operator does not automatically update the default KubeVirt StorageClass. To make `px-rwx-block-kubevirt-repl1` the default, run the following commands:
+
+```
+
+oc annotate sc px-rwx-block-kubevirt storageclass.kubevirt.io/is-default-virt-class-
+
+oc annotate sc px-rwx-block-kubevirt-repl1 storageclass.kubevirt.io/is-default-virt-class=true --overwrite
+
+```
+
+For more information, see Dynamic Pool Failover.
 
 When Portworx is configured as the default KubeVirt StorageClass, the Hyperconverged Cluster Operator (HCO) automatically manages OS image boot sources in the `openshift-virtualization-os-images` namespace.
 

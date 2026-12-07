@@ -26,7 +26,7 @@ VMware migrationMigrate existing VMware VMs to OpenShift Virtualization on Kube 
 
 ## Prerequisites​
 
-Before enabling dynamic pools, ensure that your environment meets the following requirements:
+Ensure that your cluster meets the following requirements before you enable dynamic pools:
 
 - Portworx Enterprise 3.7.2 or later is installed.
 
@@ -40,6 +40,9 @@ Before enabling dynamic pools, ensure that your environment meets the following 
 
 - The cluster runs on a supported platform.
 
+- The cluster does not use an auto journal device.
+To verify this requirement, ensure that neither `spec.cloudStorage.journalDeviceSpec` is set to `auto` nor `-j auto` is configured in `spec.commonConfig.args`, the `portworx.io/misc-args annotation`, or any node-level overrides in `spec.nodes[].cloudStorage.journalDeviceSpec` of the `StorageCluster` resource.
+
 - TCP port `17024` is open between Portworx nodes. Fast node-down detection uses this port for the host-level liveness service. Ensure that network policies, host firewalls, security groups, and other network controls allow communication over this port.
 
 - If you plan to use PX-Fast volumes on dynamic pools, ensure that all nodes in the cluster run PX fuse kernel driver version 3.7.2 or later. For remote fastpath, also review the remote fastpath prerequisites.
@@ -48,7 +51,7 @@ Before enabling dynamic pools, ensure that your environment meets the following 
 
 note
 
-For an existing cluster that does not yet use dynamic pools, the migration tool helps prepare eligible volumes. Review the cluster eligibility requirements before enabling dynamic pools.
+For an existing Portworx cluster that does not yet use dynamic pools, the migration tool helps prepare eligible volumes. Contact Portworx Support for the migration tool. Review the cluster eligibility requirements before enabling dynamic pools.
 
 ### Additional requirements for upgrades​
 
@@ -100,7 +103,9 @@ The `enableDynamicPools` field enables dynamic pools, and `cloudStorage.provider
 
 note
 
-Reserve enough pool slots on each node to accommodate pools relocated during failover. Set `limit_pools_count` to four more than the number of pools you plan to create per node. The maximum value is `16`, and the default is `8`. For more information, see Plan pool capacity for failover.
+- Reserve enough pool slots on each node to accommodate pools relocated during failover. Set `limit_pools_count` to four more than the number of pools you plan to create per node. The maximum value is `16`, and the default is `8`. For more information, see Plan pool capacity for failover.
+
+- If call home is enabled but telemetry is disabled, the Portworx Operator automatically enables telemetry and restarts the Portworx pods. To avoid this automatic change, explicitly set `spec.monitoring.telemetry.enabled` to `true` in the `StorageCluster` specification. For more information, see Portworx Telemetry.
 
 -
 (Optional) If your environment has multiple FlashArrays, choose which FlashArray backs each storage pool. For more information, see Provision storage pools from a specific FlashArray.
@@ -116,7 +121,19 @@ Verify that `px-rwx-block-kubevirt-repl1` is the default KubeVirt StorageClass.
 
 note
 
-When dynamic pools are enabled, Portworx Operator replaces `px-rwx-block-kubevirt` with `px-rwx-block-kubevirt-repl1` as the default KubeVirt `StorageClass` by adding the `storageclass.kubevirt.io/is-default-virt-class: "true"` annotation to `px-rwx-block-kubevirt-repl1` during installation. For more information, see Create a StorageClass.
+If OpenShift Virtualization is already enabled when you install Portworx with dynamic pools enabled, Portworx Operator configures `px-rwx-block-kubevirt-repl1` as the default KubeVirt `StorageClass` by adding the `storageclass.kubevirt.io/is-default-virt-class: "true"` annotation.
+
+If you enable OpenShift Virtualization after installing Portworx, you must manually configure `px-rwx-block-kubevirt-repl1` as the default KubeVirt `StorageClass`. To do this, remove the default annotation from `px-rwx-block-kubevirt` and add it to `px-rwx-block-kubevirt-repl1`:
+
+```
+
+oc annotate sc px-rwx-block-kubevirt storageclass.kubevirt.io/is-default-virt-class-
+
+oc annotate sc px-rwx-block-kubevirt-repl1 storageclass.kubevirt.io/is-default-virt-class=true --overwrite
+
+```
+
+For more information, see Create a StorageClass.
 
 -
 Verify that dynamic pools are enabled:
@@ -182,6 +199,16 @@ Each pool contains one drive.A dynamic pool requires one FACD per pool.Existing 
 All pools and volumes are healthy.Unhealthy or full pools can prevent migration.Resolve health and capacity issues before continuing.
 
 Pools intended to become dynamic do not contain SharedV4 volumes, volumes with `repl=2` or higher, or volumes with journal profiles.These volume types prevent pools from becoming dynamic.Use replica affinity rules to place these volumes in designated pools that remain static, so that the remaining pools meet the requirements for enabling dynamic pools.
+
+The cluster does not use an auto journal device.Dynamic pools do not support node journal devices configured with `journalDeviceSpec: auto` or `-j auto`. Portworx does not support removing an existing node journal device in place.
+
+- Verify that `spec.cloudStorage.journalDeviceSpec` in the `StorageCluster` resource is not set to `auto`.
+
+- Verify that `-j auto` is not configured in `spec.commonConfig.args`, the `portworx.io/misc-args` annotation, or any node-level overrides in `spec.nodes[].cloudStorage.journalDeviceSpec` of the `StorageCluster` resource.
+
+- If the cluster uses an auto journal device, do not enable dynamic pools.
+
+- For new installations, do not configure `journalDeviceSpec: auto` or `-j auto` when you enable dynamic pools.
 
 All disks belonging to a VM use the same replication factor.Mixed replication factors prevent the required VM volume placement during conversion.Configure the same replication factor for all disks belonging to the VM.
 

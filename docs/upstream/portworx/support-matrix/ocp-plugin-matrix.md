@@ -18,7 +18,7 @@ Deployments outside the supported combinations may install successfully but are 
 
 Dynamic PluginPortworx EnterpriseOperatorOpenShift Container PlatformSupport Status
 
-2.4.03.5 or later26.3.2 or later4.18 or laterSupported
+2.4.13.5 or later26.3.2 or later4.18 or laterSupported
 
 2.3.03.5 or later26.2.0 or later4.18 or laterSupported
 

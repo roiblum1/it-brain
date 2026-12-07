@@ -1202,7 +1202,7 @@ Default value: `on`
 
 Hours to retain pool failover history before automatic cleanup. Set to 0 to disable cleanup. Older pool failover records are automatically removed to free KVDB space.
 
-Default value: `12`
+Default value: `6`
 
 `--max-active-failover-nodes`
 
@@ -1239,60 +1239,6 @@ Disable or enable pool failover triggered by node reboot/shutdown. When disabled
 (`bool`)
 
 Pause or unpause dynamic pool rebalancing across the cluster. When paused, automatic movement of storage pools between nodes is disabled. Only takes effect when enableDynamicPools is set to true. Valid values [true, false].
-
-`--dynamic-pool-rebalance-min-interval-secs`
-
-(`uint`)
-
-Minimum interval (seconds) between dynamic pool rebalance cycles. Used during severe imbalance. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `300`
-
-`--dynamic-pool-rebalance-default-interval-secs`
-
-(`uint`)
-
-Default interval (seconds) between dynamic pool rebalance cycles. Used during normal operation. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `900`
-
-`--dynamic-pool-rebalance-max-interval-secs`
-
-(`uint`)
-
-Maximum interval (seconds) between dynamic pool rebalance cycles. Used when cluster is nearly balanced. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `1800`
-
-`--dynamic-pool-rebalance-tolerance-percent`
-
-(`uint`)
-
-Threshold for considering the cluster balanced. If no node's pool count differs from the average by more than this percentage, dynamic pool rebalancing is skipped. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `50`
-Valid range:
-1 99
-
-`--dynamic-pool-rebalance-severe-imbalance-percent`
-
-(`uint`)
-
-Use min-interval when max deviation exceeds this percent. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `200`
-Valid range:
-100 10000
-
-`--dynamic-pool-rebalance-moderate-imbalance-percent`
-
-(`uint`)
-
-Use default-interval when max deviation exceeds this percent. Only takes effect when enableDynamicPools is set to true.
-
-Default value: `99`
-Valid range:
-50 99
 
 `--dynamic-pool-rebalance-max-moves-per-cycle`
 

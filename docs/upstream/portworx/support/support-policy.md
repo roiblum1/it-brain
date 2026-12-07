@@ -55,7 +55,7 @@ The table below summarizes the current supported versions, associated release li
 
 VersionGA dateActive Development end dateMaintenance end dateExtended Maintenance end dateEnd of life dateDocumentation
 
-3.7.nSeptember 08, 2026December 08, 2026March 08, 2027N/AMarch 08, 2027Release Notes
+3.7.nSeptember 08, 2026June 08, 2026September 08, 2027N/ASeptember 08, 2027Release Notes
 Installation Prerequisites
 
 3.6.nApril 06, 2026July 06, 2026October 06, 2026October 06, 2027October 06, 2027Release Notes

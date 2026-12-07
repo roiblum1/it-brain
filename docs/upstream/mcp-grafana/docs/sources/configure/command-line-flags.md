@@ -49,7 +49,7 @@ When deploying behind an ingress or reverse proxy that forwards the original `Ho
 
 The SSE and streamable-http transports can authenticate the **caller** (the MCP client connecting to `mcp-grafana`). This is separate from the credentials the server uses to reach Grafana: it controls _who may invoke the server_, so an unauthenticated client can't borrow the server's Grafana identity or run tools. Stdio is a local pipe and is never affected.
 
-- `--server-auth-token`: Bearer token that callers must present in the `Authorization: Bearer <token>` header (or in the header set with `--server-auth-header`). Falls back to the `MCP_GRAFANA_SERVER_TOKEN` environment variable. When set, requests without a valid token are rejected with `401` before any tool runs. Prefer the environment variable over the flag so the secret doesn't appear in the process argument list.
+- `--server-auth-token`: Bearer token that callers must present in the `Authorization: Bearer <token>` header (or in the header set with `--server-auth-header`). Falls back to the `MCP_GRAFANA_SERVER_TOKEN` environment variable. When set, requests without a valid token are rejected with `401` before any tool runs. Prefer the environment variable over the flag so the secret doesn't appear in the process argument list. To accept more than one token, repeat the flag or give a comma-separated list, for example `MCP_GRAFANA_SERVER_TOKEN=<old>,<new>`. A request passes if it carries any of them, so you can rotate the token without an outage: add the new token, move callers to it, then remove the old one.
 - `--server-auth-header`: Header the caller token is read from. Falls back to the `MCP_GRAFANA_SERVER_AUTH_HEADER` environment variable, then to `Authorization`. `Authorization` takes `Bearer <token>` only. Any other header takes the raw token or `Bearer <token>`. Use it when a proxy needs `Authorization` for the user's own credential. A request that sends a custom header more than once is rejected with `401`; `Authorization` behaves as before.
 
 ### Bind policy
@@ -92,6 +92,7 @@ level=INFO msg="Tool call" tool=query_prometheus grafana_user=jane user_id=42 or
 ```
 
 - `grafana_user` and `user_id` come from Grafana's `/api/user` for the caller's credential. The result is cached for 5 minutes on the cached Grafana client, which is keyed by credential and forwarded headers, so callers that differ only by a forwarded header get their own identity. Failed lookups are not cached.
+- `grafana_uid` is added when the profile includes a `uid`. It distinguishes service accounts whose numeric `user_id` is `0`.
 - `identity_status` is the HTTP status of that lookup: `401` with an empty `grafana_user` when Grafana rejects the caller, `0` when Grafana could not be reached.
 - `result` is `ok` or `error` for the tool call itself.
 - `override=true` is added when the caller chose the target with `X-Grafana-URL`. `grafana_user` then comes from that target, so do not use it for audit.
@@ -387,6 +388,7 @@ When enabled, the following writes are disabled. Each one can be kept individual
 - `error_tracking_projects_write` (create and update projects)
 - `error_tracking_errors_write` (update errors, add and delete assignees, create, update, and delete comments)
 - `error_tracking_sourcemaps_write` (delete source maps)
+- `error_tracking_heatmaps_write` (create, update, and delete heatmaps)
 
 **Agent Observability tools**
 
