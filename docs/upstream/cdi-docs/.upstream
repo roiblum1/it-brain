@@ -1,7 +1,7 @@
 repo: kubevirt/containerized-data-importer
 ref: main
-commit: dc2095fb33b93ae8b0254432a34b2c2a266b3293
+commit: d7461b662dcc694ca8d985192e35217ca8d9194f
 latest_tag: v1.67.0
 paths: doc, README.md
 files: 41
-synced: 2026-12-04T04:31:34Z
+synced: 2026-12-08T14:39:36Z

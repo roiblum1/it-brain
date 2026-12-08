@@ -1,7 +1,7 @@
 repo: grafana/mcp-grafana
 ref: main
-commit: d00f5e8554387caccff4919e495aba9765f20c18
+commit: 5879796e0c233bcb3bfda1003abbe468089886b5
 latest_tag: v2.5.0
 paths: README.md, docs
 files: 50
-synced: 2026-12-07T13:46:13Z
+synced: 2026-12-08T14:38:36Z
