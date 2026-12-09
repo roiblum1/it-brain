@@ -1,7 +1,7 @@
 repo: MicrosoftDocs/PowerShell-Docs
 ref: main
-commit: c142a568eefad9841eb4beb39b0265ffff9a182c
+commit: 7807d45376c932941f7b10b2ca7199785458463d
 latest_tag: 
 paths: reference/docs-conceptual, reference/7.4/Microsoft.PowerShell.Core
 files: 850
-synced: 2026-12-03T02:37:00Z
+synced: 2026-12-09T16:58:49Z

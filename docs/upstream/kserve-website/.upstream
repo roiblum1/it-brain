@@ -1,7 +1,7 @@
 repo: kserve/website
 ref: main
-commit: 2fb016fc0f0e0fe8c60c568679b463004c39c11b
+commit: 3b5f817e4354b3a56a88c6430a85932d09502fe5
 latest_tag: 
 paths: docs
 files: 177
-synced: 2026-12-08T14:38:30Z
+synced: 2026-12-09T16:58:03Z

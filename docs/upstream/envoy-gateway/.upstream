@@ -1,7 +1,7 @@
 repo: envoyproxy/gateway
 ref: main
-commit: 4b0f61cdba7ea775b3a854a06a35e5e227cf92aa
+commit: 205553497d4f8e4dd167e6abee458935b06d3709
 latest_tag: v1.10.0
 paths: site/content/en/latest
 files: 141
-synced: 2026-12-08T14:38:22Z
+synced: 2026-12-09T16:57:53Z

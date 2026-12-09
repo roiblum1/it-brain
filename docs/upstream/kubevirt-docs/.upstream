@@ -1,7 +1,7 @@
 repo: kubevirt/kubevirt
 ref: main
-commit: 90e08c6e2983649f1be86d4cf0103fb8905dd626
+commit: 0d4e16a262342cebc4d3942b84da181f90be37cf
 latest_tag: v1.10.0
 paths: docs
 files: 61
-synced: 2026-11-23T13:06:47Z
+synced: 2026-12-09T16:58:44Z
