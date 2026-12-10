@@ -1,7 +1,7 @@
 repo: metal3-io/metal3-docs
 ref: main
-commit: 33ed773b763c4aa2e780160fef6840f1bc27ddb8
+commit: f8165b36de8817ef9ee4176d01ff8eb32b4cac52
 latest_tag: 
 paths: docs, design
 files: 147
-synced: 2026-12-09T16:58:16Z
+synced: 2026-12-10T18:30:56Z

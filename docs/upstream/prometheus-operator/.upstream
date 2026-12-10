@@ -1,7 +1,7 @@
 repo: prometheus-operator/prometheus-operator
 ref: main
-commit: f03ed5035a48381398d09727f746ca28563078df
+commit: 74702f6fa02406e89c3e17b51a73543b2d2824de
 latest_tag: v0.95.2
 paths: Documentation, README.md
 files: 43
-synced: 2026-12-09T16:58:05Z
+synced: 2026-12-10T18:30:38Z

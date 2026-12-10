@@ -1,7 +1,7 @@
 repo: envoyproxy/ai-gateway
 ref: main
-commit: 77d46dcd892b11334e0df85bc05406125e2b2ac4
+commit: 0359baac21396643c0adfaae36a884f63eb56fd9
 latest_tag: v1.3.0
 paths: site/docs, release-notes, README.md
 files: 69
-synced: 2026-12-03T02:35:40Z
+synced: 2026-12-10T18:30:29Z
