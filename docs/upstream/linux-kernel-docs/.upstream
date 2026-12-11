@@ -1,7 +1,7 @@
 repo: torvalds/linux
 ref: master
-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+commit: 03b7d7c0643bfc79f56f3b94ba170b808d483b79
 latest_tag: v7.3
 paths: Documentation/admin-guide/mm, Documentation/admin-guide/kernel-parameters.txt, Documentation/admin-guide/cputopology.rst, Documentation/admin-guide/numastat.rst, Documentation/admin-guide/pm, Documentation/scheduler, Documentation/infiniband, Documentation/core-api/irq, Documentation/networking/ip-sysctl.rst, Documentation/networking/scaling.rst, Documentation/networking/rds.rst, Documentation/networking/tcp-thin.rst, Documentation/admin-guide/perf, Documentation/admin-guide/sysctl
 files: 118
-synced: 2026-12-04T04:32:23Z
+synced: 2026-12-11T19:48:53Z

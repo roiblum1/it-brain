@@ -1,7 +1,7 @@
 repo: etcd-io/website
 ref: main
-commit: 0d3c4028deb6299dd47e32f343e89af5f600a7b9
+commit: 8770a28583de0b88885fbe31467c92b1a599bbd0
 latest_tag: v3.5.0
 paths: content/en/docs
 files: 791
-synced: 2026-12-09T16:58:31Z
+synced: 2026-12-11T19:48:15Z

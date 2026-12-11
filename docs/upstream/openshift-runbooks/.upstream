@@ -1,7 +1,7 @@
 repo: openshift/runbooks
 ref: master
-commit: 87ceebc8529fe6a2701b7a1f558e69968e9a9efd
+commit: dbe71e8ede3341f9db8714a91b4e6a04d587b527
 latest_tag: 
 paths: alerts
-files: 312
-synced: 2026-12-03T02:36:28Z
+files: 318
+synced: 2026-12-11T19:48:11Z

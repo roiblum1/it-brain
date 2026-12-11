@@ -1,7 +1,7 @@
 repo: openshift/assisted-service
 ref: master
-commit: cbf6cd93ed02ad392992b7bb7032662238460b7a
+commit: 3bd7a042b28274b384042cf60d60b3ff0a5e5b7a
 latest_tag: v2.57.0
 paths: docs
 files: 119
-synced: 2026-12-10T18:31:16Z
+synced: 2026-12-11T19:48:13Z

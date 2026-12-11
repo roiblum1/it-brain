@@ -21,6 +21,10 @@ Upgrading? Pick the version you run today to see the dependency migration and th
 
 ## v1.8.0 - Upcoming
 
+<span className="dynref-badge dynref-badge--red">Removed</span> **Removed legacy in-process LMCache (`LMCacheConnectorV1`) support on vLLM CUDA** ([#20224](https://github.com/ai-dynamo/dynamo/issues/20224)). Upstream LMCache `0.5.8` removed the in-process adapter in favor of the standalone multiprocess `lmcache server` (`LMCacheMPConnector`), and vLLM `0.35` ships Python 3.14 where `lmcache==0.5.6` is unavailable. The legacy CUDA launch scripts (`agg_lmcache.sh`, `agg_lmcache_multiproc.sh`, `disagg_lmcache.sh`) have been removed.
+
+  > **Migrate:** Use `LMCacheMPConnector` with `lmcache server` (local: `examples/backends/vllm/launch/agg_lmcache_mp.sh`; Kubernetes: [Deploy LMCache MP](../../../kubernetes/kv-cache-offloading/lmcache.mdx)) for shared or multi-tier offloading, or vLLM's built-in `OffloadingConnector` for single-worker local CPU offloading.
+
 <span className="dynref-badge dynref-badge--amber">Deprecated</span> **The `tcp` default response plane** ([#20271](https://github.com/ai-dynamo/dynamo/pull/20271)). Dynamo v2.0.0 makes `velo` the default response plane. In v1.8 and v1.9, a frontend or worker started with neither `--response-plane` nor `DYN_RESPONSE_PLANE` set still uses `tcp` and logs a warning at startup. A process with any `DYN_TCP_TLS_*` path set or `DYN_TCP_TLS_INSECURE` true stays on `tcp` after the change, because Velo has no TLS, and does not warn.
 
   > **Migrate:** To keep `tcp`, set `DYN_RESPONSE_PLANE=tcp` (or pass `--response-plane tcp`) on frontends and workers. To switch before v2.0.0, set `DYN_RESPONSE_PLANE=velo` (or pass `--response-plane velo`) on both.
@@ -376,6 +380,10 @@ With one config that has no `worker_type` and without `--router-prefill-load-wor
 <span className="dynref-badge dynref-badge--red">Removed</span> **Removed the C bindings crate `libdynamo_llm` (`lib/bindings/c`)**, which built `libdynamo_llm_capi` and the `llm_engine.h` header. Its only consumer was the Go endpoint picker, which the Rust endpoint picker replaced. The crate was never published to a registry, and no current image ships the library.
 
   > **Migrate:** None in this repository. To publish KV cache events from a worker, use the Python bindings or the Rust crates directly.
+
+<span className="dynref-badge dynref-badge--red">Removed</span> **Removed the flat Planner Sweeper preset fields**, deprecated since v1.5.0. The Dynamo Planner search space of the AISimulate Sweeper no longer accepts a bare list for `scaling_policy`, `fpm_sampling`, or `load_sensitivity`, or the `load_predictor_candidates` field. A sweep config that uses them now fails validation instead of being upgraded with a `FutureWarning`. A Sweeper plan whose state was written before v1.5.0 stores the flat fields, so it no longer materializes; generate the search space again.
+
+  > **Migrate:** Nest the choices under each group's `preset` field: `scaling_policy: {preset: [...]}`, `fpm_sampling: {preset: [...]}`, `load_sensitivity: {preset: [...]}`, and `load_predictor: {preset: [...]}` in place of `load_predictor_candidates: [...]`. See [Dynamo Providers](../../../developer-guide/knowledge-base/modular-components/ai-simulate-experimental/sweeper-experimental/dynamo-integration.md#dynamo-providers).
 
 <a id="v171"></a>
 

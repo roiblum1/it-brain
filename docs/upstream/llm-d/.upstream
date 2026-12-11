@@ -1,7 +1,7 @@
 repo: llm-d/llm-d
 ref: main
-commit: b6d85b7520912f47b371080c3fc16a6a6090217a
+commit: 6f84b97ad64375b091e873a0910e98a66bf09b79
 latest_tag: v1.1.0
 paths: docs, guides, README.md
 files: 197
-synced: 2026-12-10T18:31:21Z
+synced: 2026-12-11T19:48:17Z
