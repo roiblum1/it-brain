@@ -1,7 +1,7 @@
 repo: LMCache/LMCache
 ref: dev
-commit: 712cae90bb66be6fa3e588d0509c392213275aaf
+commit: d43458ed6cb27a3387ad042ff32b83756c7f1662
 latest_tag: v0.5.9
 paths: docs/source, docs/design, examples, operator/README.md, operator/DESIGN.md, operator/config/samples, README.md
 files: 342
-synced: 2026-12-11T19:47:52Z
+synced: 2026-12-12T18:30:01Z
