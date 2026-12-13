@@ -12,8 +12,8 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `cdi-docs` | kubevirt/containerized-data-importer | main | d7461b662d | v1.67.0 | 41 | 2026-12-08 |
 | `cluster-api-provider-metal3` | metal3-io/cluster-api-provider-metal3 | main | 2bcf3116dc | v1.14.3 | 16 | 2026-12-08 |
 | `dell-csm-docs` | dell/csm-docs | main | 47c9088682 | v1.16.3 | 462 | 2026-11-02 |
-| `dynamo` | ai-dynamo/dynamo | main | b043be4452 | v1.7.1 | 439 | 2026-12-12 |
-| `envoy` | envoyproxy/envoy | main | eec038d5b7 | v1.40.2 | 522 | 2026-12-12 |
+| `dynamo` | ai-dynamo/dynamo | main | 9d03e3842f | v1.7.1 | 439 | 2026-12-13 |
+| `envoy` | envoyproxy/envoy | main | 94686a57d9 | v1.40.2 | 522 | 2026-12-13 |
 | `envoy-ai-gateway` | envoyproxy/ai-gateway | main | 0359baac21 | v1.3.0 | 69 | 2026-12-10 |
 | `envoy-gateway` | envoyproxy/gateway | main | 7b69e46ea6 | v1.10.1 | 142 | 2026-12-12 |
 | `etcd-docs` | etcd-io/website | main | 8770a28583 | v3.5.0 | 791 | 2026-12-11 |
@@ -35,16 +35,16 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `kueue` | kubernetes-sigs/kueue | main | d97b6344bf | v0.21.1 | 303 | 2026-12-10 |
 | `linux-kernel-docs` | torvalds/linux | master | 03b7d7c064 | v7.3 | 118 | 2026-12-11 |
 | `llm-d` | llm-d/llm-d | main | b47cd4652a | v1.1.0 | 197 | 2026-12-12 |
-| `lmcache` | LMCache/LMCache | dev | d43458ed6c | v0.5.9 | 342 | 2026-12-12 |
+| `lmcache` | LMCache/LMCache | dev | c162cd5e9a | v0.5.9 | 342 | 2026-12-13 |
 | `lws` | kubernetes-sigs/lws | main | 3ac574ac3b | v1.0.0 | 82 | 2026-12-03 |
 | `mcp-grafana` | grafana/mcp-grafana | main | e18c87d626 | v2.8.0 | 50 | 2026-12-11 |
 | `metal3-docs` | metal3-io/metal3-docs | main | f8165b36de |  | 147 | 2026-12-10 |
 | `mooncake` | kvcache-ai/Mooncake | main | e6b51fa73d | v0.3.14 | 149 | 2026-12-12 |
 | `multus-cni` | k8snetworkplumbingwg/multus-cni | master | 619afbee22 | v4.3.2 | 7 | 2026-11-28 |
 | `nccl` | NVIDIA/nccl | master | 351f33fd08 |  | 160 | 2026-11-24 |
-| `node-feature-discovery` | kubernetes-sigs/node-feature-discovery | master | 3acd70d1be | v0.20.1 | 40 | 2026-12-08 |
-| `nvidia-cloud-native-docs` | NVIDIA/cloud-native-docs | main | 02d69e6bc9 |  | 87 | 2026-12-10 |
-| `nvidia-network-operator-docs` | Mellanox/network-operator-docs | main | 16f7a5a5ac | v26.10.0 | 73 | 2026-12-09 |
+| `node-feature-discovery` | kubernetes-sigs/node-feature-discovery | master | 284c1607fd | v0.20.1 | 40 | 2026-12-13 |
+| `nvidia-cloud-native-docs` | NVIDIA/cloud-native-docs | main | 64a2722eb3 |  | 87 | 2026-12-13 |
+| `nvidia-network-operator-docs` | Mellanox/network-operator-docs | main | 7ac4328e21 | v26.10.0 | 73 | 2026-12-13 |
 | `okp-mcp` | rhel-lightspeed/okp-mcp | main | 29ec004b26 |  | 6 | 2026-12-03 |
 | `openshift-runbooks` | openshift/runbooks | master | dbe71e8ede |  | 318 | 2026-12-11 |
 | `ovn-kubernetes` | ovn-org/ovn-kubernetes | master | 532d6b8977 | v1.4.0 | 141 | 2026-12-12 |
@@ -57,12 +57,12 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `pydantic-settings-docs` | pydantic/pydantic-settings | main | d70bba160d | v2.16.4 | 2 | 2026-12-11 |
 | `ray-docs` | ray-project/ray | master | 13b350de87 | 1.13.1 | 96 | 2026-11-22 |
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
-| `sglang` | sgl-project/sglang | main | 9a309d1e4d | v1.0.0 | 424 | 2026-12-12 |
+| `sglang` | sgl-project/sglang | main | ee864f1505 | v1.0.0 | 424 | 2026-12-13 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
 | `temporal-docs` | temporalio/documentation | main | 674ac0cba2 |  | 270 | 2026-12-12 |
 | `temporal-mcp-docs` | temporalio/temporal-mcp | main | 51350b7970 | v0.0.8 | 6 | 2026-12-11 |
-| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 5d0bb30d8d | v1.3.0 | 195 | 2026-12-12 |
+| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | efb8b65206 | v1.3.0 | 195 | 2026-12-13 |
 | `trident-docs` | NetAppDocs/trident | main | d073d3b8b3 |  | 122 | 2026-12-07 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 3609e0f027 | v1.23.2 | 15 | 2026-11-26 |
-| `vllm` | vllm-project/vllm | main | 926d5b192c | v0.35.0 | 281 | 2026-12-12 |
+| `vllm` | vllm-project/vllm | main | 807e9d0be3 | v0.35.0 | 282 | 2026-12-13 |

@@ -1,7 +1,7 @@
 repo: NVIDIA/cloud-native-docs
 ref: main
-commit: 02d69e6bc9f9ec107b853630f301587edae38600
+commit: 64a2722eb3547acd11491d52a2f03f97a9ad5fcb
 latest_tag: 
 paths: gpu-operator, openshift, mig, gpu-telemetry, container-toolkit, driver-containers, kubernetes
 files: 87
-synced: 2026-12-10T18:31:53Z
+synced: 2026-12-13T17:59:08Z
