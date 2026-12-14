@@ -116,54 +116,6 @@ oc apply -f px-kubevirt-sc.yaml
 
 Portworx optimizes volume placement and ensures that multiple volumes used by a single KubeVirt VM are placed on the same set of replica nodes. This automatic co-location simplifies achieving hyperconvergence.
 
-### Kube Datastore-aware StorageClasses​
-
-In a FlashArray Cloud Drive (FACD) deployment, the Portworx Operator creates a Kube Datastore-aware (KDS-aware) `StorageClass` for each default KubeVirt `StorageClass` and Kube Datastore (KDS) combination. A KDS-aware `StorageClass` includes the `kube_datastore_affinity` parameter, which directs Portworx to provision its volumes on a specific Kube Datastore.
-
-Use a KDS-aware StorageClass when you want to place KubeVirt VM disks on a specific Kube Datastore.
-
-#### KDS-aware StorageClass naming​
-
-The Operator generates each KDS-aware `StorageClass` name by combining the base KubeVirt `StorageClass` name with the Kube Datastore name.
-
-For example, if a cluster has Kube Datastores named `fa-x90-1a` and `fa-c20-2c`, the Operator creates the following KDS-aware StorageClasses in addition to the base `px-rwx-block-kubevirt` and `px-rwx-file-kubevirt` StorageClasses:
-
-StorageClassKube DatastorePurpose
-
-`px-rwx-block-kubevirt-fa-x90-1a``fa-x90-1a`Provisions RWX block VM disks on the `fa-x90-1a` Kube Datastore.
-
-`px-rwx-block-kubevirt-fa-c20-2c``fa-c20-2c`Provisions RWX block VM disks on the `fa-c20-2c` Kube Datastore.
-
-`px-rwx-file-kubevirt-fa-x90-1a``fa-x90-1a`Provisions SharedV4 VM disks on the `fa-x90-1a` Kube Datastore.
-
-`px-rwx-file-kubevirt-fa-c20-2c``fa-c20-2c`Provisions SharedV4 VM disks on the `fa-c20-2c` Kube Datastore.
-
-To list the available KDS-aware StorageClasses in your cluster, run the following command:
-
-```
-
-oc get storageclass
-
-```
-
-When you create a VM, select the KDS-aware `StorageClass` associated with the Kube Datastore where you want Portworx to provision the VM disks. If you select the corresponding base KubeVirt `StorageClass`, Portworx provisions the volumes without Kube Datastore affinity.
-
-#### Operator managed StorageClasses​
-
-The Portworx Operator manages KDS-aware StorageClasses automatically:
-
-- When a new Kube Datastore becomes available, the Operator creates the corresponding KDS-aware StorageClasses.
-
-- When the Operator deletes a base KubeVirt `StorageClass`, it also deletes the KDS-aware StorageClasses generated from it.
-
-note
-
-- Portworx Enterprise automatically creates KDS-aware StorageClasses only for the default KubeVirt StorageClasses. It does not create KDS-aware variants of other default StorageClasses, such as `px-csi-db` or `px-csi-replicated`.
-
-- You can create a custom KDS-aware StorageClass by setting the `kube_datastore_affinity` parameter to the target Kube Datastore. For more information, see Create a KDS-aware StorageClass.
-
-- You can also use KDS-aware StorageClasses to migrate existing KubeVirt VM disks between Kube Datastores. During storage migration, select the KDS-aware `StorageClass` associated with the destination Kube Datastore. For more information, see Migrate KubeVirt VM disks to a different Kube Datastore.
-
 ## Boot source behavior with default storage class changes​
 
 When you configure Portworx as the default virtualization storage class in OpenShift, the Hyperconverged Cluster Operator (HCO) may automatically recreate or update OS image boot sources in the `openshift-virtualization-os-images` namespace.

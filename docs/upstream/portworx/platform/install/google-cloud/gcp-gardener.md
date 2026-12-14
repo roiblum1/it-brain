@@ -738,6 +738,10 @@ deployment.apps/portworx-operator created
 
 ```
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 #### Configure Workload Identity in the StorageCluster​
 
 Because you entered the Credentials Config Map Name during spec generation, the generated `StorageCluster` already includes the workload identity configuration that references the credential ConfigMap you created in the Configure Authentication section.
@@ -867,6 +871,10 @@ To install a specific version of the Helm chart, use the `--version` flag. Examp
 helm install <px-release> portworx/portworx -n portworx -f px_install_values.yaml --debug
 
 ```
+
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
 
 -
 Add the GCP workload identity configuration to the `StorageCluster` that the chart created, so that the Portworx Operator mounts the credential ConfigMap into the pods:

@@ -459,6 +459,10 @@ helm install <px-release> portworx/portworx -n portworx -f px_install_values.yam
 
 ```
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 -
 Check the status of your Portworx installation:
 

@@ -233,7 +233,7 @@ Run the pool descheduler when existing affinity group assignments no longer prov
 
 Common scenarios include:
 
-- After enabling dynamic pools on an existing cluster: Existing pools might not have the required affinity group assignments. For more information, see Configure Dynamic Pools During Installation or Upgrade.
+- After enabling dynamic pools on an existing cluster: Existing pools might not have the required affinity group assignments. For more information, see Enable KDS Dynamic Pools on a Portworx Cluster.
 
 - After upgrading Portworx Enterprise: Generate a placement plan to establish affinity group assignments for the current pools and VMs.
 
@@ -429,6 +429,8 @@ During a rolling Portworx Enterprise or OpenShift upgrade:
 
 - If a node has no dynamic pools or dynamic pools are disabled, the Operator skips pool relocation for that node.
 
+- After you upgrade from Portworx Enterprise 3.6.0 or later to 3.7.2 or later, you must reboot every node to load the new kernel module. For more information, see Upgrade a cluster with dynamic pools.
+
 - If the Portworx Enterprise version in your cluster does not support pool relocation during upgrades, the Operator skips pool relocation on all nodes during the upgrade. Pool relocation becomes available for subsequent upgrades after all nodes are running a version that supports it.
 
 ### Disable pool relocation during upgrades​
@@ -457,7 +459,7 @@ When pool relocation is disabled, volumes in the pools on each node become unava
 
 To enable pool relocation during upgrades again, set `disablePoolRelocate` to `false` or remove the field from the `StorageCluster` resource.
 
-For the complete upgrade procedure, see Configure Dynamic Pools During Installation or Upgrade.
+For the complete upgrade procedure, see Enable KDS Dynamic Pools on a Portworx Cluster.
 
 ## Maintain Dynamic Pool Failover Eligibility​
 
@@ -491,7 +493,7 @@ If a pool becomes static because it contains a volume that does not meet the fai
 
 - Re-create the volume using a `StorageClass` configured with `repl=1` and without SharedV4 or journaling.
 
-- Move the volume to a designated static pool. For information about separating static and dynamic pools by using a `VolumePlacementStrategy`, see Separate Static and Dynamic Pools by Using VPS.
+- Move the volume to a static pool. For information about separating static and dynamic pools by using a `VolumePlacementStrategy`, see Separate Static and Dynamic Pools by Using VPS.
 
 After resolving the issue, run the following command:
 
@@ -509,7 +511,7 @@ To prevent volumes from making dynamic pools static:
 
 - Use `StorageClass` objects configured with `repl=1`, without SharedV4 or journaling, for volumes provisioned on dynamic pools.
 
-- Use a `VolumePlacementStrategy` to place volumes that require `repl=2` or higher, SharedV4, or journal profiles on designated static pools. For more information, see Volume Placement Strategies.
+- Use a `VolumePlacementStrategy` to place volumes that require `repl=2` or higher, SharedV4, or journal profiles on static pools. For more information, see Volume Placement Strategies.
 
 ## Related topics​
 

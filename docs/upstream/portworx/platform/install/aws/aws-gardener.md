@@ -734,6 +734,10 @@ deployment.apps/portworx-operator created
 
 ```
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 #### Deploy StorageCluster​
 
 Apply the `StorageCluster` specification you generated:
@@ -858,6 +862,10 @@ To install a specific version of the Helm chart, use the `--version` flag. Examp
 helm install <px-release> portworx/portworx -n portworx -f px_install_values.yaml --debug
 
 ```
+
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
 
 -
 Check the status of your Portworx installation:

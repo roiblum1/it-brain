@@ -771,6 +771,10 @@ After installation, the Create StorageCluster option appears.
 Click Install to deploy Portworx Operator in the `portworx` namespace.
 After you successfully install Portworx Operator, the system displays the Create StorageCluster option.
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 ## Deploy Portworx using the OpenShift console​
 
 -

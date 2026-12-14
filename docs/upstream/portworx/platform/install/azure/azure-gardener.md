@@ -136,6 +136,10 @@ az role definition create --role-definition '{
 
 ```
 
+note
+
+If you use encrypted cloud drives backed by an Azure Disk Encryption Set (DES), add the `Microsoft.Compute/diskEncryptionSets/read` permission to the role's `Actions`. Assign the permission to the resource group or subscription where the DES is deployed. If the DES is outside the worker node resource group, assign the permission to the resource group or subscription that contains the DES. Otherwise, disk creation fails with a `LinkedAuthorizationFailed` error.
+
 -
 Create a service principal for the custom role, scoped to the resource group that contains your shoot's worker node VMs or VM Scale Sets:
 
@@ -278,6 +282,10 @@ az role definition create --role-definition '{
 }'
 
 ```
+
+note
+
+If you use encrypted cloud drives backed by an Azure Disk Encryption Set (DES), add the `Microsoft.Compute/diskEncryptionSets/read` permission to the role's `Actions`. Assign the permission to the resource group or subscription where the DES is deployed. If the DES is outside the worker node resource group, assign the permission to the resource group or subscription that contains the DES. Otherwise, disk creation fails with a `LinkedAuthorizationFailed` error.
 
 ```
 
@@ -717,7 +725,7 @@ Click Download .yaml to download the yaml file with the customized specification
 
 - Click Save & Download to generate the specification.
 
-#### Deploy Portworx Operator​
+#### Deploy Portworx Operator  ​
 
 Use the Operator specification you generated to deploy the Portworx Operator:
 
@@ -740,6 +748,10 @@ clusterrolebinding.rbac.authorization.k8s.io/portworx-operator created
 deployment.apps/portworx-operator created
 
 ```
+
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
 
 #### Deploy StorageCluster​
 
@@ -897,6 +909,10 @@ To install a specific version of the Helm chart, use the `--version` flag. Examp
 helm install <px-release> portworx/portworx -n portworx -f px_install_values.yaml --debug
 
 ```
+
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
 
 -
 Check the status of your Portworx installation:
@@ -1133,7 +1149,7 @@ kubectl exec <pod-name> -n <px-namespace> -- /opt/pwx/bin/pxctl status
 
 ```
 
-`Status: PX is operational` indicates that the cluster is running as expected. If the cluster is using the PX-StoreV2 datastore, the `StorageNode` entries for each node display `Yes(PX-StoreV2)`.
+The output displays `Status: PX is operational` when the cluster is running as expected. If the cluster is using the PX-StoreV2 datastore, the `StorageNode` entries for each node display `Yes(PX-StoreV2)`.
 
 ## Verify Portworx Pool Status​
 

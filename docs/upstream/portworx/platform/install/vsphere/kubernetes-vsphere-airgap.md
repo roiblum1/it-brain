@@ -686,6 +686,10 @@ deployment.apps/portworx-operator created
 
 ```
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 Run the following command to deploy the Portworx Operator. Replace the Portworx Enterprise Operator file name with your downloaded file name:
 
 ```

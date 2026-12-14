@@ -128,7 +128,7 @@ FieldDescriptionDefault value
 
 `spec.updateStrategy.rollingUpdate.disablePoolRelocate`When set to `true`, the Portworx Operator skips pool relocation before restarting Portworx during an upgrade and performs only VM live migration. The setting applies to all remaining nodes in the upgrade. For more information, see Disable pool relocation during upgrades.`false`
 
-For installation and upgrade procedures, see Set Up Kube Datastore Dynamic Pools.
+For installation and upgrade procedures, see Enable KDS Dynamic Pools on a Portworx Cluster.
 
 ## Stork flags​
 
@@ -269,7 +269,7 @@ AlertResourceSeverityDescription
 
 `PoolFailoverOrphanedPools`NodeWarningPortworx received a request to migrate pools, but some pools do not have corresponding migration plans.
 
-`PoolMoveFastpathDriverUnsupported`PoolAlarmA node uses a `px.ko` driver that does not support fast failover, so Portworx cancels the pool migration.
+`PoolMoveFastpathDriverUnsupported`PoolAlarmA node uses a `px.ko` driver that does not support fast failover, so Portworx cancels the pool migration. Reboot the node to load the current driver. For more information, see Upgrade a cluster with dynamic pools.
 
 `PoolFailoverDestinationOverridden`PoolWarningPortworx selects a different destination node when retrying a migration initiated with `--destination-node`.
 

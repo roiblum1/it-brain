@@ -8,7 +8,7 @@ The topics below provide comprehensive instructions for upgrading Portworx Enter
 
 note
 
-If your cluster uses Kube Datastore dynamic pools, or you want to adopt them as part of this upgrade, additional steps apply and the upgrade takes longer, because the Portworx Operator relocates dynamic pools off each node before restarting Portworx on it. For more information, see Upgrade a cluster for dynamic pools.
+If your cluster uses Kube Datastore dynamic pools, or you want to adopt them as part of this upgrade, additional steps apply and the upgrade takes longer, because the Portworx Operator relocates dynamic pools off each node before restarting Portworx on it. For more information, see Enable KDS Dynamic Pools on a Portworx Cluster.
 
 note
 

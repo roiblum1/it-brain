@@ -429,23 +429,6 @@ If the pods report these errors, delete the hook pod in the `openshift-mtv` name
 
 Deleting the hook pod removes the PVCs and `XCOPY` pods and starts the migration again. With pool failover paused, the same pool-movement error does not recur.
 
--
-If the cluster uses multiple FlashArrays, verify that the destination volumes are on the same FlashArray as the source datastore. `XCOPY` cannot copy data between FlashArrays.
-
-To place the destination volumes on the same FlashArray, set the `kube_datastore_affinity` parameter in the destination `StorageClass` to the Kube Datastore (KDS) of the source VM disk:
-
-```
-
-parameters:
-
-  kube_datastore_affinity: <source-kds-name>
-
-```
-
-Set this parameter only on the Portworx (`pxd`) `StorageClass`. Do not set it on the FADA `StorageClass` that you map in the storage map.
-
-If the VM has disks on different datastores, create a separate `StorageClass` for each datastore.
-
 Intermediate VM instances and temporary conversion pods are removed automatically, whether the migration succeeds or fails.
 
 For more information, see Migrate VMs from VMware to Kube Datastore.

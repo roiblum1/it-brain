@@ -8,7 +8,7 @@ important
 
 Kube Datastore (KDS) dynamic pools was available under Directed Availability (DA) in Portworx Enterprise 3.7.0 and is now generally available (GA) in version 3.7.2. Upgrade to Portworx Enterprise 3.7.2 to access additional capabilities, including higher scale limits, compute-aware placement and hyperconvergence, and fastpath support on dynamic pools.
 
-For more information, see Kube Datastore for Portworx Enterprise 3.7.2 and Set Up KDS Dynamic Pools on a Portworx Cluster.
+For more information, see Kube Datastore for Portworx Enterprise 3.7.2 and Enable KDS Dynamic Pools on a Portworx Cluster.
 
 Dynamic pool failover allows Portworx to move eligible storage pools between Kubernetes nodes during node failures, maintenance, upgrades, and administrator-initiated operations. During relocation, Portworx detaches the pools from the source node and attaches it to a healthy node.
 

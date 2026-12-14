@@ -17,7 +17,7 @@ For information about VPS concepts and configuration, see Volume Placement Strat
 Ensure that the following requirements are met:
 
 -
-Dynamic pools are enabled on your cluster. For more information, see Configure Dynamic Pools During Installation or Upgrade.
+Dynamic pools are enabled on your cluster. For more information, see Enable KDS Dynamic Pools on a Portworx Cluster.
 
 -
 Review the volume requirements for dynamic pools. For more information, see Maintain Dynamic Pool Failover Eligibility.

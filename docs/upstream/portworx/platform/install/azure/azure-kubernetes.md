@@ -211,6 +211,10 @@ az role definition create --role-definition '{
 
 ```
 
+note
+
+If you use encrypted cloud drives backed by an Azure Disk Encryption Set (DES), add the `Microsoft.Compute/diskEncryptionSets/read` permission to the role's `Actions`. Assign the permission to the resource group or subscription where the DES is deployed. If the DES is outside the AKS node resource group, assign the permission to the resource group or subscription that contains the DES. Otherwise, disk creation fails with a `LinkedAuthorizationFailed` error.
+
 -
 Find the AKS cluster Infrastructure Resource Group. The following command shows the Infrastructure Resource Group for a given cluster name and AKS resource group:
 
@@ -318,11 +322,62 @@ az aks show -g cass-rg -n msi-test --query identityProfile
 ```
 
 -
-Assign the Contributor role to the managed identity:
+Create a custom role for Portworx. Enter the subscription ID using the value you saved in Create an AKS Cluster, and specify a role name:
 
 ```
 
-az role assignment create --assignee <objectId> --role "Contributor" --scope <resourceId>
+az role definition create --role-definition '{
+
+"Name": "<your-role-name>",
+
+"Description": "",
+
+"AssignableScopes": [
+
+    "/subscriptions/<your-subscription-id>"
+
+],
+
+"Actions": [
+
+    "Microsoft.ContainerService/managedClusters/agentPools/read",
+
+    "Microsoft.Compute/disks/delete",
+
+    "Microsoft.Compute/disks/write",
+
+    "Microsoft.Compute/disks/read",
+
+    "Microsoft.Compute/virtualMachines/write",
+
+    "Microsoft.Compute/virtualMachines/read",
+
+    "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/write",
+
+    "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read"
+
+],
+
+"NotActions": [],
+
+"DataActions": [],
+
+"NotDataActions": []
+
+}'
+
+```
+
+note
+
+If you use encrypted cloud drives backed by an Azure Disk Encryption Set (DES), add the `Microsoft.Compute/diskEncryptionSets/read` permission to the role's `Actions`. Assign the permission to the resource group or subscription where the DES is deployed. If the DES is outside the AKS node resource group, assign the permission to the resource group or subscription that contains the DES. Otherwise, disk creation fails with a `LinkedAuthorizationFailed` error.
+
+-
+Assign the custom role to the managed identity:
+
+```
+
+az role assignment create --assignee <objectId> --role "<your-role-name>" --scope <resourceId>
 
 ```
 
@@ -334,7 +389,7 @@ For example:
 
 ```
 
-az role assignment create --assignee "c0XXXXXX-ba91-4c13-9456-XXXXXXXXXX35" --role "Contributor" --scope "/subscriptions/72XXXXXX-a431-4b8e-80ef-685510XXXXXX/resourcegroups/MC_cass-rg_msi-test_eastus"
+az role assignment create --assignee "c0XXXXXX-ba91-4c13-9456-XXXXXXXXXX35" --role "<your-role-name>" --scope "/subscriptions/72XXXXXX-a431-4b8e-80ef-685510XXXXXX/resourcegroups/MC_cass-rg_msi-test_eastus"
 
 ```
 
@@ -470,6 +525,10 @@ az role definition create --role-definition '{
 }'
 
 ```
+
+note
+
+If you use encrypted cloud drives backed by an Azure Disk Encryption Set (DES), add the `Microsoft.Compute/diskEncryptionSets/read` permission to the role's `Actions`. Assign the permission to the resource group or subscription where the DES is deployed. If the DES is outside the AKS node resource group, assign the permission to the resource group or subscription that contains the DES. Otherwise, disk creation fails with a `LinkedAuthorizationFailed` error.
 
 ```
 
@@ -859,6 +918,10 @@ deployment.apps/portworx-operator created
 
 ```
 
+note
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. Otherwise, the Operator cannot resolve `portworx-service` and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 -
 (Optional) If you have a disaggregated setup, after you generate the StorageCluster spec in the Generate Portworx Specification section, add the following environment variable in the env section:
 
@@ -1238,7 +1301,7 @@ Metadata  Device:
 
 ```
 
-The output `Type: PX-StoreV2` ensures that the pod uses the PX-StoreV2 datastore.
+The output `Type: PX-StoreV2` confirms that the pod uses the PX-StoreV2 datastore.
 
 ## Verify pxctl Cluster Provision Status​
 
@@ -1262,7 +1325,7 @@ px-cluster-xxxxxxxx-xxxx-xxxx-xxxx-3e9bf3cd834d   xxxxxxxx-xxxx-xxxx-xxxx-6f3fd5
 
 ```
 
-The status must display the cluster is `Online`.
+The status must display the cluster as `Online`.
 
 -
 Run the following command to find the storage nodes:

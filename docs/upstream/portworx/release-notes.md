@@ -498,15 +498,6 @@ Kube Datastore and dynamic pool enhancements (Directed Availability)
  Portworx Enterprise expands Kube Datastore (KDS) and dynamic pool capabilities to simplify volume placement and migration for KubeVirt workloads, improve dynamic pool failover, and support larger configurations.
 
 -
-KDS affinity for volume placement: Use the `kube_datastore_affinity` parameter in a `StorageClass` to place volumes on a specific KDS during provisioning and subsequent storage rebalancing. For more information, see Provision volumes with KDS-aware StorageClasses.
-
--
-KDS-aware StorageClasses for KubeVirt VMs: The Portworx Operator automatically creates KDS-aware versions of the default KubeVirt StorageClasses for each KDS, simplifying VM disk placement through Kubernetes-native storage workflows. For more information, see Kube Datastore-aware StorageClasses.
-
--
-KubeVirt VM disk migration between Kube Datastores: Move KubeVirt VM disks between Kube Datastores by selecting the KDS-aware `StorageClass` for the destination KDS, without recreating the VM. For more information, see Migrate KubeVirt VM disks to a different Kube Datastore.
-
--
 Faster dynamic pool failover: Fast node-down detection reduces recovery time after unexpected node failures. When liveness and cluster-safety checks confirm that a node is unavailable, Portworx Enterprise typically initiates dynamic pool failover within 7 to 12 seconds, reducing workload disruption. For more information, see Fast node-down detection.
 
 -

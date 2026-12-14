@@ -6,7 +6,9 @@ Kube Datastore for Portworx Enterprise 3.7.2 | Portworx Enterprise Documentation
 
 important
 
-If your cluster runs Portworx Enterprise 3.7.0, where Kube Datastore is available under Directed Availability, see Kube Datastore for Portworx Enterprise 3.7.0.
+If your cluster runs Portworx Enterprise 3.7.0, where Kube Datastore (KDS) is available under Directed Availability, see Kube Datastore for Portworx Enterprise 3.7.0.
+
+KDS dynamic pools are supported for OpenShift on FlashArray with single-replica (repl=1) volumes. Before you deploy, review the supported configurations and known limitations, especially moving VM disks between arrays and using datastore affinity. Your Portworx account team can help you confirm that KDS fits your environment today, and how it will be extended in upcoming releases.
 
 This topic explains what Kube Datastore (KDS) is, describes static and dynamic pools, the benefits of dynamic pools, and helps you decide which pool type to use for each workload.
 
@@ -152,17 +154,17 @@ Learn how dynamic pool failover works, how Portworx selects destination nodes, a
 
 Review scale limits and capacity requirements for pool failoverScale Limits for Kube Datastore
 
-Review the limitations of Kube Datastore and dynamic poolsLimitations of KDS and Dynamic Pools
+Review the limitations of dynamic poolsLimitations of KDS Dynamic Pools
 
-Enable dynamic pools during a new installation or upgrade, or upgrade a cluster that already uses dynamic poolsSet Up a Portworx Cluster with KDS Dynamic Pools
+Enable dynamic pools on a new or existing cluster, or upgrade a cluster with dynamic poolsEnable KDS Dynamic Pools on a Portworx Cluster
 
-Select a KDS for volume placement, view Kube Datastores, and create KDS-aware StorageClassesKube Datastore-Aware Volume Placement
+Control volume placement on static and dynamic pools based on pool labelsControl Static and Dynamic Pools by Using VPS
+
+Select a KDS for volume placement, and view Kube DatastoresKube Datastore-Aware Volume Placement
 
 Keep KubeVirt VMs on the same nodes as their storage and restore hyperconvergence after pool movementConfigure and Manage KubeVirt VM Hyperconvergence
 
 Migrate VMs from VMware to OpenShift Virtualization on Kube DatastoreMigrate VMs from VMware to Kube Datastore
-
-Move KubeVirt VM disks to another Kube Datastore without recreating the VMMigrate KubeVirt VM Disks to a Different Kube Datastore
 
 Troubleshoot pool failover, migration, rebalance, VM placement, and upgrade issuesTroubleshoot Dynamic Pools
 

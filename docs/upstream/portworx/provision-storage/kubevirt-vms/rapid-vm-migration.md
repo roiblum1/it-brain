@@ -86,8 +86,6 @@ Consider the following limitations before you begin the migration process:
 
 - If the cluster uses Kube Datastore dynamic pools, pause both pool failover and dynamic pool rebalance before you migrate VMs. A pool move during the `XCOPY` copy causes the copy to fail. For more information, see Step 6: Pause pool failover and rebalance and Rapid VM Migration limitations on Kube Datastore.
 
-- If the cluster has more than one FlashArray, set `kube_datastore_affinity` in the `StorageClass` that you use as `PXD_STORAGE_CLASS`, so that Portworx creates the volumes on the same FlashArray as the source datastore. For more information, see Rapid VM Migration limitations on Kube Datastore.
-
 ## Best practices and recommendations​
 
 Review the following best practices and recommendations to plan a successful migration.

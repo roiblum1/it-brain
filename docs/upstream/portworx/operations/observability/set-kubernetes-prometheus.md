@@ -409,7 +409,7 @@ kubectl -n <px-namespace> apply -f https://docs.portworx.com/portworx-enterprise
 
 note
 
-For the SUSE Linux Micro distribution, download the grafana.yaml file using the command `wget https://docs.portworx.com/portworx-enterprise/samples/k8s/pxc/grafana.yaml`. We recommend to update the Grafana image version to `9.5.21` in the downloaded file and use this file name in the command above.
+For the SUSE Linux Micro distribution, download the grafana.yaml file using the command `wget https://docs.portworx.com/portworx-enterprise/samples/k8s/pxc/grafana.yaml`. The Grafana image version in this sample spec is for reference only. Before you apply the spec, update the image to the latest available Grafana version.
 
 -
 Verify if the Grafana pod is running using the following command:

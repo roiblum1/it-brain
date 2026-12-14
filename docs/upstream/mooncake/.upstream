@@ -1,7 +1,7 @@
 repo: kvcache-ai/Mooncake
 ref: main
-commit: e6b51fa73d506b91af3c5ee1973975d238deb0b1
+commit: fa1d59a1843bd2eec92a928efb39e04418e14bf9
 latest_tag: v0.3.14
 paths: docs/source, README.md, monitoring/README.md, mooncake-store/src/hf3fs/README.md
-files: 149
-synced: 2026-12-12T18:30:04Z
+files: 150
+synced: 2026-12-14T19:34:25Z

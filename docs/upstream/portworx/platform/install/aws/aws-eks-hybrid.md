@@ -252,6 +252,10 @@ kubectl patch deployment portworx-operator -n <px-namespace> --type=json \
 
 Replace `<px-namespace>` with the namespace where the Portworx Operator is installed.
 
+important
+
+If you use the host network by setting `hostNetwork: true` on the Portworx Operator Deployment, you must use `dnsPolicy: ClusterFirstWithHostNet`. With `dnsPolicy: ClusterFirst`, the Operator Pod uses the node's `/etc/resolv.conf` and cannot resolve `portworx-service.<px-namespace>`. The Operator then fails to connect to the Portworx SDK with `context deadline exceeded` errors, and the StorageCluster enters the `Degraded` state. For more information, see Pod's DNS Policy in the Kubernetes documentation.
+
 Apply this patch before you apply the `StorageCluster` specification:
 
 ```

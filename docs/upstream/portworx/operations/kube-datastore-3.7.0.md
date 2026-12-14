@@ -161,95 +161,6 @@ Replace:
 
 Portworx Enterprise creates a Kube Datastore for the FlashArray when the first storage pool is provisioned on it. Additional pools provisioned on the same FlashArray are automatically associated with the existing Kube Datastore.
 
-## Kube Datastore affinity​
-
-Kube Datastore affinity lets you place volumes created from a `StorageClass` on a specific KDS. Configure KDS affinity by setting the `kube_datastore_affinity` parameter in the `StorageClass` to the name of the target KDS. Portworx Enterprise then provisions volumes created from that `StorageClass` on pools that belong to the specified KDS.
-
-KDS affinity acts as a placement rule similar to a volume placement strategy (VPS). Portworx honors the KDS affinity during initial volume provisioning and subsequent storage rebalancing operations.
-
-note
-
-The `kube_datastore_affinity` parameter is not supported for FlashArray Direct Access (FADA) volumes. Use this parameter only for volumes provisioned from Portworx storage pools.
-
-If a volume has other placement rules, including the internal volume affinity rule that Portworx uses to colocate disks for a KubeVirt VM, Portworx combines the rules by using a logical AND.
-
-WARNING
-
--
-If you plan to use asynchronous disaster recovery (DR) or cloudsnap restore with Kube Datastore (KDS) across clusters that use different FlashArrays, do not set `kube_datastore_affinity` in the `StorageClass`. Portworx stores the source FlashArray ID in the volume's KDS affinity rule and retains this rule during restoration. If the destination cluster uses a different FlashArray, the restore fails.
- To control volume placement in this configuration, use a custom volume placement strategy (VPS) rule that does not use system-defined labels.
-
--
-The `kube_datastore_affinity` parameter accepts only one KDS name. You cannot configure a volume with affinity to multiple Kube Datastores.
-
-### How volumes map to Kube Datastores​
-
-KDS affinity specifies where Portworx should place a volume, while the current replica locations indicate where its data resides. Therefore, KDS affinity and current KDS membership might differ.
-
-Portworx considers a volume to be associated with a KDS when either of the following conditions is true:
-
-- The volume has affinity to the KDS through a `replicaAffinity` rule.
-
-- At least one volume replica resides on a pool in the KDS.
-
-A volume can therefore be associated with multiple Kube Datastores. For example:
-
--
-A volume can have affinity to one KDS while its replicas reside on another KDS. The behavior differs by volume type:
-
-- KubeVirt VM disks: Portworx periodically re-evaluates replica placement and moves replicas to pools in the KDS specified by the affinity rule.
-
-- Other volumes: Portworx does not automatically relocate existing replicas. The affinity rule applies only to new and replacement replicas. To move an existing volume to the target KDS, migrate its data to a PVC that uses a StorageClass with affinity to that KDS.
-
--
-A volume has no KDS affinity and has replicas on pools that belong to different Kube Datastores.
-
-### Create a KDS-aware StorageClass​
-
-To place volumes on a specific KDS, create a `StorageClass` and set `kube_datastore_affinity` to the KDS name.
-
-The following example places volumes on the `fa-x90-1a` KDS:
-
-StorageClass
-
-```
-
-apiVersion: storage.k8s.io/v1
-
-kind: StorageClass
-
-metadata:
-
-  name: px-kds-fa-x90-1a
-
-provisioner: pxd.portworx.com
-
-parameters:
-
-  repl: "2"
-
-  kube_datastore_affinity: "fa-x90-1a"
-
-volumeBindingMode: WaitForFirstConsumer
-
-allowVolumeExpansion: true
-
-```
-
-To find the KDS names available in your cluster, see List Kube Datastores. For information about supported `StorageClass` parameters, see Portworx Enterprise StorageClass.
-
-note
-
-- For KubeVirt VMs, you do not need to create KDS-aware StorageClasses manually. The Portworx Operator generates a KDS-aware version of each default KubeVirt `StorageClass` for every KDS in the cluster. For more information, see Kube Datastore-aware StorageClasses.
-
-- If you rename a FlashArray, the name of the KDS associated with it also changes. Recreate any `StorageClass` that references the previous KDS name, and update any user-defined VPS rules that reference that name.
-
-## Migrate VM disks to a different Kube Datastore​
-
-You can use KDS-aware StorageClasses to migrate existing KubeVirt VM disks between Kube Datastores. During storage migration, select the KDS-aware `StorageClass` associated with the destination KDS.
-
-For more information, see Migrate KubeVirt VM disks to a different Kube Datastore.
-
 ## List Kube Datastores​
 
 To list the Kube Datastores in your Portworx cluster, run the following command:
@@ -288,28 +199,13 @@ The `AVAILABLE` value represents the total available capacity across all pools i
 
 Consider the following when you use Kube Datastore:
 
--
-Kube Datastore supports only the FlashArray CloudDrive (FACD) backend.
+- Kube Datastore supports only the FlashArray CloudDrive (FACD) backend.
 
--
-Portworx Enterprise creates a KDS for a new FlashArray only after at least one storage pool is created on that FlashArray.
+- Portworx Enterprise creates a KDS for a new FlashArray only after at least one storage pool is created on that FlashArray.
 
--
-A pool associated with a KDS cannot include drives from another FlashArray.
+- A pool associated with a KDS cannot include drives from another FlashArray.
 
--
-Because KDS affinity requires all replicas of a volume to reside in the same Kube Datastore, the target KDS must have enough storage pools on distinct nodes to satisfy the volume's replication factor.
-
-If the target KDS does not have enough eligible pools on distinct nodes, volume provisioning fails with the following error:
-
-```
-
-could not find enough nodes to provision volume
-
-```
-
--
-The `pxctl kds list` command reports only the current KDS capacity. To monitor historical KDS capacity and performance trends, use the Kube Datastore metrics.
+- The `pxctl kds list` command reports only the current KDS capacity. To monitor historical KDS capacity and performance trends, use the Kube Datastore metrics.
 
 ## Related topics​
 
@@ -318,7 +214,5 @@ The `pxctl kds list` command reports only the current KDS capacity. To monitor h
 - Storage pools
 
 - Volume Placement Strategies
-
-- Migrate KubeVirt VM Disks to a Different Kube Datastore (3.7.0)
 
 In this topic:
