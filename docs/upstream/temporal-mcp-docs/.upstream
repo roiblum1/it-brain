@@ -1,7 +1,7 @@
 repo: temporalio/temporal-mcp
 ref: main
-commit: 51350b797090e583d023e9e1e04e17a03800ca3e
+commit: 3dfc98202a0193b2a7e2a69da53648ec7f0f3c31
 latest_tag: v0.0.8
 paths: README.md, REQUEST_FOR_COMMENT.md, docs
 files: 6
-synced: 2026-12-11T19:48:41Z
+synced: 2026-12-15T23:25:18Z

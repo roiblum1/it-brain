@@ -1,7 +1,7 @@
 repo: metal3-io/baremetal-operator
 ref: main
-commit: fa17873fc86a30ccd744d74c2f1f5a394656538c
+commit: 36842c16724265f273f11c3466c3f0d11d46cf0c
 latest_tag: v0.14.3
 paths: docs, README.md, config/README.md, ironic-deployment/README.md
 files: 15
-synced: 2026-12-03T02:36:11Z
+synced: 2026-12-15T23:24:32Z

@@ -1,7 +1,7 @@
 repo: ovn-org/ovn-kubernetes
 ref: master
-commit: b3ad6a2324e6221f99b54bedb561e0959a645cdc
+commit: ab09a86df3bf3c6f37fe6f4c19e42ecf04f8ad8d
 latest_tag: v1.4.0
 paths: docs
 files: 142
-synced: 2026-12-14T19:34:35Z
+synced: 2026-12-15T23:24:45Z

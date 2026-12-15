@@ -1,7 +1,7 @@
 repo: kubevirt/hyperconverged-cluster-operator
 ref: main
-commit: 8997c6d5d250e62f3ae9f6536fd058334b7be30a
+commit: 9628d85de8753884824847987761c2071507bd60
 latest_tag: v1.19.1
 paths: docs, README.md
 files: 32
-synced: 2026-12-12T18:30:55Z
+synced: 2026-12-15T23:25:14Z
