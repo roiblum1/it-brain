@@ -1,7 +1,7 @@
 repo: openucx/ucx
 ref: master
-commit: 3609e0f0270e4f00db7554d2f651ecc9e6887c34
-latest_tag: v1.23.2
+commit: 688fa19b07b7d980c69d12be6bab545036c4fc3e
+latest_tag: v1.23.0
 paths: docs
 files: 15
-synced: 2026-11-26T12:48:56Z
+synced: 2026-12-16T14:34:44Z

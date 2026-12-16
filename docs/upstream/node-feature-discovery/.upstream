@@ -1,7 +1,7 @@
 repo: kubernetes-sigs/node-feature-discovery
 ref: master
-commit: 45feeac0670b4b6641f039c4ddc7fdede8cc2989
+commit: dcbad59cde039da3ed1f92cf814458e2364f21dc
 latest_tag: v0.20.1
 paths: docs
-files: 40
-synced: 2026-12-15T23:24:41Z
+files: 41
+synced: 2026-12-16T14:34:09Z
