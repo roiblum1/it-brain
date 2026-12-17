@@ -1,7 +1,7 @@
 repo: kubernetes-sigs/lws
 ref: main
-commit: 789f3ae8a489c233f8f98f51fef4341b2f2cf25c
+commit: 97e92b5da846213202d1e3f0b80059de2d10a4bd
 latest_tag: v1.1.0
 paths: site/content/en/docs, docs, keps, README.md
-files: 82
-synced: 2026-12-16T14:34:00Z
+files: 83
+synced: 2026-12-17T10:01:45Z

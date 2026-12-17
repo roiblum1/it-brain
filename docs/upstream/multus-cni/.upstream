@@ -1,7 +1,7 @@
 repo: k8snetworkplumbingwg/multus-cni
 ref: master
-commit: 619afbee22170a943e8ccadb726f6e7fd0816980
+commit: 1259c1a2ad04978766d502dae4b35200b523942f
 latest_tag: v4.3.2
 paths: docs, README.md
 files: 7
-synced: 2026-11-28T11:57:37Z
+synced: 2026-12-17T10:02:02Z

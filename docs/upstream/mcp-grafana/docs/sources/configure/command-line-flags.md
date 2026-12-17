@@ -26,6 +26,8 @@ You can look up defaults, choose `--disable-*` flags, or configure TLS without r
 
 ## Configure transport and HTTP options
 
+These flags choose the transport and set where the HTTP server listens:
+
 - `-t` / `--transport`: Transport type (`stdio`, `sse`, or `streamable-http`). Default: `stdio`.
 - `--address`: Host and port for the SSE or streamable-http server. Default: `localhost:8000`.
 - `--base-path`: Base path for the SSE or streamable-http server. With `--base-path /my-base`, SSE is at `/my-base/sse` and streamable-http at `/my-base/mcp`. `/healthz` and `/metrics` are internal-only endpoints for probes and scrapers and always stay at the server root, never under this prefix.
@@ -155,6 +157,8 @@ level=INFO msg="Tool call" tool=query_prometheus grafana_user=jane user_id=42 or
 
 ## Select a Grafana URL per request
 
+These flags let callers choose the Grafana instance for each request. Read the following warning before you enable them:
+
 {{< admonition type="warning" >}}
 URL overrides let MCP callers select outbound HTTP(S) destinations. An allowlist limits URLs but doesn't authenticate callers, bind tokens to targets, or enforce network egress policy.
 
@@ -174,10 +178,14 @@ Without `--allowed-grafana-urls`, the server logs a security error at startup. O
 
 ## Configure debug and logging
 
+These flags control log output:
+
 - `--debug`: Enable debug mode for detailed HTTP request and response logging to and from the Grafana API.
 - `--log-level`: Log level (`debug`, `info`, `warn`, `error`). Default: `info`.
 
 ## Configure observability endpoints
+
+These flags expose metrics and health endpoints and log slow requests:
 
 - `--metrics`: Expose a Prometheus metrics endpoint at `/metrics` (SSE and streamable-http only).
 - `--metrics-address`: Optional separate listen address for metrics (for example, `:9090`). If empty, metrics are served on the main HTTP server.
@@ -187,6 +195,8 @@ Without `--allowed-grafana-urls`, the server logs a security error at startup. O
 
 ## Configure anonymous usage statistics
 
+This flag controls anonymous usage statistics:
+
 - `--usage-stats`: Anonymous usage statistics reporting: `enabled`, `disabled`, or `log` to print the report that would be sent to stderr and send nothing. Overrides the `GRAFANA_USAGE_STATS` environment variable. Default: `enabled`.
 
 `GRAFANA_USAGE_STATS_ENDPOINT` changes where reports are sent.
@@ -194,6 +204,8 @@ Without `--allowed-grafana-urls`, the server logs a security error at startup. O
 Refer to [Anonymous usage statistics](../../anonymous-usage-statistics/) for the full list of fields, what is never sent, and how to read the data.
 
 ## Configure tool categories
+
+These flags select which tools the server registers:
 
 - `--config`: Path to a YAML file that selects tools. Tool flags that you set explicitly override the file, except `--enable-write-tools` and `--enable-query`, which add to the file's `allow` list. Overrides the `GRAFANA_MCP_CONFIG` environment variable. Refer to [Select tools with a configuration file](../enable-and-disable-tools/#select-tools-with-a-configuration-file).
 - `--enabled-tools`: Comma-separated list of enabled tool **categories**. The default is exactly:
@@ -247,6 +259,8 @@ Refer to [Anonymous usage statistics](../../anonymous-usage-statistics/) for the
 - `--disable-user`: Disable user info tools.
 
 ## Configure tool limits
+
+These flags cap how much data a single query tool call can return or scan:
 
 - `--max-loki-log-limit`: Maximum number of log lines returned per `query_loki_logs` call.
 - `--loki-guardrail-mode`: Loki query cost guardrail for `query_loki_logs`: `off` (default), `shadow` (log queries that would be blocked, but let them run), or `enforce` (reject them with rewrite guidance). The guardrail requires a selective stream selector, caps the effective time range (including range-vector durations like `[30d]`), and pre-checks Loki's index/stats byte estimate before running the query. On VictoriaLogs it applies only to selector-shaped (`{...}`) queries — brace-less LogsQL passes through entirely and the byte-budget check never applies. Falls back to the `GRAFANA_LOKI_GUARDRAIL_MODE` environment variable.
@@ -314,6 +328,23 @@ Metadata uses a cache of at most 256 entries, isolated by the request's Grafana 
 
 For PromQL examples, cause-specific troubleshooting and the shadow-to-enforce procedure, refer to [Roll out the cardinality policy](../../developer/observability-metrics-and-tracing/#roll-out-the-cardinality-policy).
 
+## Limit concurrent datasource queries
+
+- `--datasource-max-concurrent-queries` sets the number of execution slots per Grafana base URL, configured organization ID, and datasource UID. The default `0` disables admission control. The flag overrides `GRAFANA_DATASOURCE_MAX_CONCURRENT_QUERIES`.
+- `--datasource-queue-timeout` sets the maximum time to wait before dispatch (default `30s`). Set it to `0` to reject immediately. An earlier caller deadline still applies. The HTTP client timeout starts separately on dispatch.
+
+Each server process maintains its own limits. With N replicas the total capacity can reach N times the configured limit. Aliases for the same backend have separate budgets.
+
+Requests through the shared `/api/ds/query` helper reserve one slot per query entry until the response has been read. A batch reserves all its UIDs together. If a batch exceeds the limit for a UID, it uses all slots for that UID and runs intact. The limit therefore does not bound the number of backend operations within a request.
+Use explicit UIDs for legacy numeric references. Resolving the default datasource may require permission to list datasources.
+
+Up to 128 requests can wait per UID. A batch counts once against each affected queue. Requests sharing a UID are served in arrival order.
+Immediate rejection, a full queue, and an expired queue wait return `datasource_busy`. Retry with bounded backoff or send queries one at a time.
+Tune the limit against backend capacity and query duration. Long queries can exhaust the wait budget even with a short queue. Monitor [queue events and wait time](../../developer/observability-metrics-and-tracing/#datasource-query-metrics).
+
+CloudWatch Logs holds slots separately for startup and each poll. The server's own `StopQuery` cleanup skips admission so it can stop an abandoned query during saturation.
+Discovery requests through proxy and resource routes are outside this limit. The raw `grafana_api_request` tool can also send requests independently. Use `--disable-api` to disable it.
+
 ## Run without query execution
 
 `--disable-query` removes every tool that executes a query against a data source, and leaves the metadata and discovery tools in place.
@@ -356,6 +387,8 @@ The raw-SQL query tools — `query_sql` and `query_influxdb` — send the query 
 
 ## Restrict which Prometheus series can be read
 
+These flags limit which Prometheus series the query tools can read:
+
 - `--prometheus-enforced-matchers`: PromQL label matchers AND-ed into every native-Prometheus query to restrict which series can be read (for example, `environment=~"prod|staging"`). Unparseable queries are rejected.
 
 {{< admonition type="warning" >}}
@@ -370,6 +403,8 @@ The server logs a warning at startup naming each of these that is still enabled.
 {{< /admonition >}}
 
 ## Restrict which Loki streams can be read
+
+These flags limit which Loki log streams the query tools can read:
 
 - `--loki-enforced-matchers`: LogQL label matchers AND-ed into every native-Loki query to restrict which log streams can be read (for example, `environment=~"prod|staging"`). Unparseable queries are rejected; VictoriaLogs data sources are refused while set.
 - `--loki-label-enumeration-fallback`: What the label-enumeration tools do when negative enforced matchers can't scope them: `reject` (default) or `unfiltered`.
@@ -447,6 +482,8 @@ Read operations (queries, lists, searches) stay available.
 
 ## Configure Grafana client options
 
+These flags tune the client the server uses to call Grafana:
+
 - `--grafana-timeout`: Time limit for requests made by the Grafana client. Accepts Go duration strings (for example, `10s`, `500ms`). Default: `30s`.
 - `--include-args-in-spans`: Include tool call arguments in OpenTelemetry spans. Only enable in non-production environments or when arguments are known not to contain PII. Default: `false`.
 
@@ -455,6 +492,8 @@ Read operations (queries, lists, searches) stay available.
 Outbound Grafana clients block redirects to a different scheme, host, or port by default. Use `--allow-cross-origin-redirects` or set `GRAFANA_ALLOW_CROSS_ORIGIN_REDIRECTS=true` to allow them. The flag takes precedence over the environment variable. Allowing these redirects can send Grafana credentials to the redirect target. Request-selected Grafana URLs remain pinned to their selected target.
 
 ## Configure client TLS for Grafana
+
+These flags configure TLS for connections from the server to Grafana:
 
 - `--tls-cert-file`: Client certificate for mTLS to Grafana.
 - `--tls-key-file`: Client private key.
@@ -469,6 +508,8 @@ These flags secure the MCP HTTP server (between your MCP client and `mcp-grafana
 - `--server.tls-key-file`: Server private key.
 
 ## Print version information
+
+To print the server version:
 
 - `--version`: Print the version and exit.
 

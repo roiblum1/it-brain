@@ -628,6 +628,8 @@ For a selected URL, the server does not use `GRAFANA_SERVICE_ACCOUNT_TOKEN`, `GR
 **Tool Configuration:**
 - `--config`: Path to a YAML file that selects tools, as an alternative to the tool flags below. Tool flags that you set explicitly override the file. `--enable-write-tools` and `--enable-query` are the exception: they add to the file's `allow` list instead of replacing it. Env fallback: `GRAFANA_MCP_CONFIG`. See [Select tools with a configuration file](docs/sources/configure/enable-and-disable-tools.md#select-tools-with-a-configuration-file).
 - `--enabled-tools`: Comma-separated list of enabled categories - default: all categories except `admin`, `agento11y`, `assistant`, `athena`, `azuremonitor`, `clickhouse`, `cloudlogging`, `cloudwatch`, `dbo11y`, `elasticsearch`, `errortracking`, `graphite`, `quickwit`, `runpanelquery`, `snowflake`, and `xray`. To enable disabled categories, add them to the list (e.g., `"search,datasource,...,snowflake"`)
+- `--datasource-max-concurrent-queries` sets a per-process query slot limit for each Grafana URL, org and datasource UID. Default `0` disables the limit. Overrides `GRAFANA_DATASOURCE_MAX_CONCURRENT_QUERIES`.
+- `--datasource-queue-timeout` sets the maximum wait for a slot (default `30s`). Set it to `0` to reject immediately. On `datasource_busy`, back off or run queries sequentially. See [datasource query limits](docs/sources/configure/command-line-flags.md#limit-concurrent-datasource-queries) for batch accounting and coverage.
 - `--max-loki-log-limit`: Maximum number of log lines returned per `query_loki_logs` call - default: `100`. Note: Set this at least 1 below Loki's server-side `max_entries_limit_per_query` to allow truncation detection (the tool requests `limit+1` internally to detect if more data exists).
 - `--loki-guardrail-mode`: Loki query cost guardrail for `query_loki_logs` - default: `off`. Loki does not enforce `max_query_bytes_read` on log queries without a line filter, so a broad selector over a wide range can scan terabytes; the guardrail requires a selective stream selector, caps the effective time range (including range-vector durations like `[30d]`), and pre-checks Loki's index/stats byte estimate before running the query. `shadow` logs queries that would be blocked but lets them run (it still pays the index/stats round trip); `enforce` rejects them with rewrite guidance the LLM can act on. On VictoriaLogs the guardrail applies only to selector-shaped (`{...}`) queries — when no selector parses (the normal brace-less LogsQL shape), the query passes through entirely, and the byte-budget check never applies (no cheap index estimate). Env fallback: `GRAFANA_LOKI_GUARDRAIL_MODE`.
 - `--loki-guardrail-max-bytes`: Maximum bytes a single `query_loki_logs` call may scan, estimated via Loki's index/stats API - default: `107374182400` (100 GiB). `0` disables the byte-budget check. Env fallback: `GRAFANA_LOKI_GUARDRAIL_MAX_BYTES`.
@@ -703,6 +705,10 @@ The `--disable-write` flag provides a way to run the MCP server in read-only mod
 
 When `--disable-write` is enabled, the following write operations are disabled. Each one can be kept individually with `--enable-write-tools=<name>`:
 
+**Datasource Tools:**
+- `create_datasource`
+- `update_datasource`
+
 **Dashboard Tools:**
 - `update_dashboard`
 
@@ -730,6 +736,9 @@ When `--disable-write` is enabled, the following write operations are disabled. 
 **Snapshot Tools:**
 - `create_snapshot`
 - `delete_snapshot`
+
+**Plugin Tools:**
+- `install_plugin`
 
 **Notebook Tools:**
 - `create_notebook`
@@ -789,6 +798,15 @@ When `--disable-query` is enabled, the following tools are not registered:
 - `query_loki_patterns`
 
 `query_loki_stats` and `analyze_loki_labels` stay registered: both send a selector to the datasource, but they read the index and return stream, chunk, and byte counts rather than log content.
+
+**Tempo Tools:**
+- `search_tempo_traces`
+- `query_tempo_metrics`
+- `get_tempo_trace`
+- `diff_tempo_traces`
+- `query_tempo_exceptions`
+
+`list_tempo_attribute_names`, `list_tempo_attribute_values` and `get_tempo_traceql_docs` stay registered: the first two read Tempo's tag endpoints, and the docs tool returns text built into the binary.
 
 **Elasticsearch/OpenSearch and Quickwit Tools:**
 - `query_elasticsearch`

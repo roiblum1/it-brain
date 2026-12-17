@@ -20,7 +20,9 @@ The MCP server can expose **Prometheus metrics** and supports **[OpenTelemetry](
 
 Metrics require the **SSE** or **streamable-http** transport. Tracing and log export use standard `OTEL_*` environment variables and work with any transport, independently of `--metrics`.
 
-**Note**: mcp-grafana currently only supports the OTLP/gRPC transport for both traces and logs. `OTEL_EXPORTER_OTLP_PROTOCOL` (and its `_TRACES_PROTOCOL` / `_LOGS_PROTOCOL` variants) aren't honored — gRPC is used regardless.
+{{< admonition type="note" >}}
+mcp-grafana currently only supports the OTLP/gRPC transport for both traces and logs. `OTEL_EXPORTER_OTLP_PROTOCOL` (and its `_TRACES_PROTOCOL` / `_LOGS_PROTOCOL` variants) aren't honored — gRPC is used regardless.
+{{< /admonition >}}
 
 ## What you'll achieve
 
@@ -51,7 +53,9 @@ When using SSE or streamable HTTP transports, enable Prometheus metrics with `--
 | `mcp_server_session_duration_seconds` | Histogram | MCP client session duration (labels: `network_transport`, `mcp_protocol_version`) |
 | `http_server_request_duration_seconds` | Histogram | HTTP server request duration (from otelhttp) |
 
-**Note**: Metrics are only available when using SSE or streamable HTTP transports. They are **not** available with stdio transport.
+{{< admonition type="note" >}}
+Metrics are only available when using SSE or streamable HTTP transports. They are **not** available with stdio transport.
+{{< /admonition >}}
 
 ### Tool-call dimension labels
 
@@ -69,6 +73,8 @@ The high-cardinality **target** of a call (the data source `uid`, else `name`) i
 
 ### Metric-name discovery
 
+The server records two histograms when tools discover metric names:
+
 | Metric | Type | Description |
 |--------|------|-------------|
 | `mcp_metric_names_response_size_bytes` | Native histogram | Bytes consumed from complete successful discovery HTTP responses, after HTTP decompression |
@@ -83,6 +89,18 @@ histogram_quantile(0.95, sum by (backend) (rate(mcp_metric_names_response_size_b
 ```
 
 These metrics use Native Histograms, so the scraper must also support native histograms.
+
+### Datasource query metrics
+
+When [datasource query limits](../../configure/command-line-flags/#limit-concurrent-datasource-queries) are enabled, each request counts once, including batches. Metrics omit datasource UIDs, URLs, and organization IDs to bound label cardinality.
+
+| Metric | Type | Meaning |
+| --- | --- | --- |
+| `mcp_datasource_query_in_flight` | Gauge | Requests currently holding slots |
+| `mcp_datasource_query_queue_wait_seconds` | Histogram | Time queued before admission, cancellation, or timeout |
+| `mcp_datasource_query_queue_events_total` | Counter | Events by `outcome`: `queued`, `rejected` (zero wait), `queue_full`, or `timed_out` |
+
+A wait that expires increments both `queued` and `timed_out`. Count busy responses by summing only `rejected`, `queue_full`, and `timed_out`. A caller cancellation does not count as a busy response.
 
 ### Loki cost guardrail metrics
 
@@ -320,15 +338,18 @@ Logs can be sent directly to any managed backend that accepts OTLP/gRPC — for 
 
 The signal-specific variants `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`, `OTEL_EXPORTER_OTLP_LOGS_HEADERS`, `OTEL_EXPORTER_OTLP_LOGS_INSECURE`, `OTEL_EXPORTER_OTLP_LOGS_CERTIFICATE`, `OTEL_EXPORTER_OTLP_LOGS_TIMEOUT`, and `OTEL_EXPORTER_OTLP_LOGS_COMPRESSION` are honored and override their generic `OTEL_EXPORTER_OTLP_*` counterparts. For the full list and precedence rules, refer to the [OTel exporter spec](https://opentelemetry.io/docs/specs/otel/protocol/exporter/).
 
-**Note**: If the configured collector is unreachable, log records are buffered in memory (default queue: 2048) and the oldest records are dropped once the queue fills. The process continues without blocking the service. Configure a local OTel collector if you need lossless buffering during outages.
+If the configured collector is unreachable, log records are buffered in memory (default queue: 2048) and the oldest records are dropped once the queue fills. The process continues without blocking the service. Configure a local OTel collector if you need lossless buffering during outages.
 
 Logs are also exported under the stdio transport, so you can centralize logs from local `mcp-grafana` instances that IDE clients start.
 
 ## Run with Docker (metrics, tracing, and logs)
 
+This example runs the server in Docker with Prometheus metrics and OpenTelemetry export enabled:
+
 ```bash
 docker run --rm -p 8000:8000 \
-  -e GRAFANA_URL=http://localhost:3000 \
+  --add-host host.docker.internal:host-gateway \
+  -e GRAFANA_URL=http://host.docker.internal:3000 \
   -e GRAFANA_SERVICE_ACCOUNT_TOKEN=<SERVICE_ACCOUNT_TOKEN> \
   -e OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4317 \
   -e OTEL_EXPORTER_OTLP_INSECURE=true \
