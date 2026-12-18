@@ -10,40 +10,40 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `assisted-service` | openshift/assisted-service | master | f29cbca3c4 | v2.57.0 | 119 | 2026-12-15 |
 | `baremetal-operator` | metal3-io/baremetal-operator | main | 36842c1672 | v0.14.3 | 15 | 2026-12-15 |
 | `cdi-docs` | kubevirt/containerized-data-importer | main | 2d67babd80 | v1.67.0 | 41 | 2026-12-15 |
-| `cluster-api-provider-metal3` | metal3-io/cluster-api-provider-metal3 | main | 2bcf3116dc | v1.14.3 | 16 | 2026-12-08 |
+| `cluster-api-provider-metal3` | metal3-io/cluster-api-provider-metal3 | main | 5c09702cc1 | v1.14.4 | 17 | 2026-12-18 |
 | `dell-csm-docs` | dell/csm-docs | main | 47c9088682 | v1.16.3 | 462 | 2026-11-02 |
-| `dynamo` | ai-dynamo/dynamo | main | 28d33ae480 | v1.7.1 | 513 | 2026-12-17 |
-| `envoy` | envoyproxy/envoy | main | 3509bdc5a7 | v1.40.2 | 522 | 2026-12-17 |
+| `dynamo` | ai-dynamo/dynamo | main | 9db0b5ad24 | v1.8.0 | 513 | 2026-12-18 |
+| `envoy` | envoyproxy/envoy | main | 66bdfd65d3 | v1.40.2 | 523 | 2026-12-18 |
 | `envoy-ai-gateway` | envoyproxy/ai-gateway | main | eeefabe0e2 | v1.3.0 | 70 | 2026-12-15 |
-| `envoy-gateway` | envoyproxy/gateway | main | 37573e44c8 | v1.10.1 | 142 | 2026-12-17 |
+| `envoy-gateway` | envoyproxy/gateway | main | 35eef17a7c | v1.10.1 | 144 | 2026-12-18 |
 | `etcd-docs` | etcd-io/website | main | 8770a28583 | v3.5.0 | 791 | 2026-12-11 |
 | `forklift-docs` | kubev2v/forklift-documentation | main | 3a11e610e5 | v2.11 | 514 | 2026-11-02 |
-| `gateway-api` | kubernetes-sigs/gateway-api | main | e514d29cba | v1.7.0 | 147 | 2026-12-15 |
-| `gateway-api-inference-extension` | kubernetes-sigs/gateway-api-inference-extension | main | 7edc1bff42 | v1.6.2 | 39 | 2026-11-07 |
+| `gateway-api` | kubernetes-sigs/gateway-api | main | 571c22d9a6 | v1.7.0 | 147 | 2026-12-18 |
+| `gateway-api-inference-extension` | kubernetes-sigs/gateway-api-inference-extension | main | d9fe48d4f3 | v1.6.2 | 39 | 2026-12-18 |
 | `gpu-operator` | NVIDIA/gpu-operator | main | 5a89347194 | v26.7.3 | 2 | 2026-12-04 |
-| `grafana-docs` | grafana/grafana | main | 3a651f7710 | v13.4.0 | 781 | 2026-12-17 |
+| `grafana-docs` | grafana/grafana | main | 58c5075a5e | v13.4.0 | 793 | 2026-12-18 |
 | `hco-docs` | kubevirt/hyperconverged-cluster-operator | main | 16f250b8c9 | v1.19.1 | 32 | 2026-12-17 |
 | `ip-address-manager` | metal3-io/ip-address-manager | main | 2fd918d300 | v1.14.3 | 6 | 2026-11-30 |
 | `ironic-image` | metal3-io/ironic-image | main | fbb82449c2 | v39.0.0 | 3 | 2026-12-09 |
 | `ironic-standalone-operator` | metal3-io/ironic-standalone-operator | main | 0fe8bd569a | v0.12.1 | 5 | 2026-12-15 |
 | `kserve` | kserve/kserve | master | 05443a23ba | v0.21.0 | 527 | 2026-12-15 |
-| `kserve-website` | kserve/website | main | f0a92b48da |  | 178 | 2026-12-16 |
+| `kserve-website` | kserve/website | main | 8dd13c7485 |  | 178 | 2026-12-18 |
 | `kubernetes` | kubernetes/website | release-1.35 | 8817d35886 |  | 1641 | 2026-10-02 |
 | `kubernetes-mcp-server` | containers/kubernetes-mcp-server | main | 6152b6990e | v0.2.0 | 27 | 2026-12-11 |
-| `kubevirt-docs` | kubevirt/kubevirt | main | 0cd47fe306 | v1.10.0 | 61 | 2026-12-17 |
+| `kubevirt-docs` | kubevirt/kubevirt | main | 93e979592d | v1.10.0 | 61 | 2026-12-18 |
 | `kubevirt-user-guide` | kubevirt/user-guide | main | 014fc2363a |  | 101 | 2026-12-16 |
-| `kueue` | kubernetes-sigs/kueue | main | 4deb3fef75 | v0.21.1 | 303 | 2026-12-17 |
+| `kueue` | kubernetes-sigs/kueue | main | 71dbd206ee | v0.21.2 | 303 | 2026-12-18 |
 | `linux-kernel-docs` | torvalds/linux | master | 03b7d7c064 | v7.3 | 118 | 2026-12-11 |
-| `llm-d` | llm-d/llm-d | main | 13a04ccf05 | v1.1.0 | 197 | 2026-12-17 |
-| `lmcache` | LMCache/LMCache | dev | 1a7b4ae317 | v0.5.9 | 343 | 2026-12-17 |
+| `llm-d` | llm-d/llm-d | main | cf175b6332 | v1.1.0 | 197 | 2026-12-18 |
+| `lmcache` | LMCache/LMCache | dev | 74c3af51a5 | v0.5.9 | 344 | 2026-12-18 |
 | `lws` | kubernetes-sigs/lws | main | 97e92b5da8 | v1.1.0 | 83 | 2026-12-17 |
-| `mcp-grafana` | grafana/mcp-grafana | main | 36dafa8c6f | v2.8.0 | 50 | 2026-12-17 |
+| `mcp-grafana` | grafana/mcp-grafana | main | db83813563 | v2.8.0 | 50 | 2026-12-18 |
 | `metal3-docs` | metal3-io/metal3-docs | main | ec44778d15 |  | 147 | 2026-12-17 |
-| `mooncake` | kvcache-ai/Mooncake | main | d3cf761380 | v0.3.14 | 150 | 2026-12-17 |
+| `mooncake` | kvcache-ai/Mooncake | main | 21b7ab5ad4 | v0.3.14 | 150 | 2026-12-18 |
 | `multus-cni` | k8snetworkplumbingwg/multus-cni | master | 1259c1a2ad | v4.3.2 | 7 | 2026-12-17 |
 | `nccl` | NVIDIA/nccl | master | 351f33fd08 |  | 160 | 2026-11-24 |
-| `node-feature-discovery` | kubernetes-sigs/node-feature-discovery | master | dcbad59cde | v0.20.1 | 41 | 2026-12-16 |
-| `nvidia-cloud-native-docs` | NVIDIA/cloud-native-docs | main | 9d7bc6b65f |  | 88 | 2026-12-16 |
+| `node-feature-discovery` | kubernetes-sigs/node-feature-discovery | master | 4d543ec7ad | v0.20.1 | 47 | 2026-12-18 |
+| `nvidia-cloud-native-docs` | NVIDIA/cloud-native-docs | main | 12b15219eb |  | 88 | 2026-12-18 |
 | `nvidia-network-operator-docs` | Mellanox/network-operator-docs | main | 120215b25e | v26.10.0 | 74 | 2026-12-17 |
 | `okp-mcp` | rhel-lightspeed/okp-mcp | main | 29ec004b26 |  | 6 | 2026-12-03 |
 | `openshift-runbooks` | openshift/runbooks | master | dbe71e8ede |  | 318 | 2026-12-11 |
@@ -53,16 +53,16 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `powershell-docs` | MicrosoftDocs/PowerShell-Docs | main | 7807d45376 |  | 850 | 2026-12-09 |
 | `prometheus-docs` | prometheus/docs | main | a3b8f4859b |  | 70 | 2026-12-09 |
 | `prometheus-operator` | prometheus-operator/prometheus-operator | main | 37f95832f8 | v0.96.0 | 43 | 2026-12-16 |
-| `pydantic-docs` | pydantic/pydantic | main | 42b926def1 | v2.14.4 | 91 | 2026-12-14 |
+| `pydantic-docs` | pydantic/pydantic | main | a723ef5691 | v2.14.4 | 91 | 2026-12-18 |
 | `pydantic-settings-docs` | pydantic/pydantic-settings | main | d70bba160d | v2.16.4 | 2 | 2026-12-11 |
-| `ray-docs` | ray-project/ray | master | 7fba6f7244 | 1.13.1 | 96 | 2026-12-15 |
+| `ray-docs` | ray-project/ray | master | 3bb9a31bb2 | 1.13.1 | 96 | 2026-12-18 |
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
-| `sglang` | sgl-project/sglang | main | a970386c21 | v1.0.0 | 425 | 2026-12-17 |
+| `sglang` | sgl-project/sglang | main | 99420f1ad6 | v1.0.0 | 425 | 2026-12-18 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
-| `temporal-docs` | temporalio/documentation | main | 0144756601 |  | 272 | 2026-12-17 |
+| `temporal-docs` | temporalio/documentation | main | 09b8a1ecf6 |  | 274 | 2026-12-18 |
 | `temporal-mcp-docs` | temporalio/temporal-mcp | main | f0759545d2 | v0.0.8 | 6 | 2026-12-17 |
-| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 3c3efcfc9d | v1.3.0 | 195 | 2026-12-17 |
+| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 04d4cf4b1e | v1.3.0 | 195 | 2026-12-18 |
 | `trident-docs` | NetAppDocs/trident | main | 7ca83b529a |  | 122 | 2026-12-15 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 688fa19b07 | v1.23.0 | 15 | 2026-12-16 |
-| `vllm` | vllm-project/vllm | main | ecee1b193f | v0.35.0 | 282 | 2026-12-17 |
+| `vllm` | vllm-project/vllm | main | bf26f0df63 | v0.35.0 | 284 | 2026-12-18 |

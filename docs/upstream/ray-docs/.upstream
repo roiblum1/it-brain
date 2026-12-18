@@ -1,7 +1,7 @@
 repo: ray-project/ray
 ref: master
-commit: 7fba6f724491a35cdd24971f08e11f53bde3eb6a
+commit: 3bb9a31bb276a75c10429c66b77f7f346b3c34c7
 latest_tag: 1.13.1
 paths: doc/source/serve, doc/source/cluster/kubernetes
 files: 96
-synced: 2026-12-15T23:25:09Z
+synced: 2026-12-18T09:49:12Z
