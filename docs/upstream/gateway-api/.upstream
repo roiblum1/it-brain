@@ -1,7 +1,7 @@
 repo: kubernetes-sigs/gateway-api
 ref: main
-commit: 571c22d9a626dec03272b30a469124ab9eb0be21
-latest_tag: v1.7.0
+commit: 99a47c3c33d455a19af099134b2e9de56a780a85
+latest_tag: v1.7.1
 paths: site/content, geps
 files: 147
-synced: 2026-12-18T09:48:53Z
+synced: 2026-12-19T09:23:55Z

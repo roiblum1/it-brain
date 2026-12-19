@@ -1,7 +1,7 @@
 repo: pydantic/pydantic
 ref: main
-commit: a723ef5691c481d83d4c964193a26699f51e399f
+commit: 779f9c03144d2732b0d7ec792b6a6507525ae098
 latest_tag: v2.14.4
 paths: docs
 files: 91
-synced: 2026-12-18T09:49:19Z
+synced: 2026-12-19T09:24:40Z
